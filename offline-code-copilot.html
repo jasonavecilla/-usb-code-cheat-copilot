@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline ComLab Code Co-Pilot (USB Edition)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: #334155;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 18px auto;
+      padding: 0 16px 32px;
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      margin-top: 10px;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+    }
+
+    textarea.code-area {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      min-height: 310px;
+      resize: vertical;
+      tab-size: 2;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button {
+      background: var(--accent);
+      color: #062033;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    button:hover { filter: brightness(1.08); }
+
+    button.secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.success {
+      background: var(--accent-2);
+      color: #052e16;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .note-box {
+      margin-top: 12px;
+      background: var(--panel-2);
+      border-left: 3px solid var(--warn);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: #fde68a;
+    }
+
+    .syntax-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .syntax-list li { margin-bottom: 6px; }
+    code {
+      font-family: var(--mono);
+      background: rgba(15, 23, 42, 0.9);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #7dd3fc;
+    }
+
+    .status-msg {
+      font-size: 0.8rem;
+      color: #86efac;
+      min-height: 18px;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Offline ComLab Code Co-Pilot <span class="badge">100% No Internet</span></h1>
+    <div style="font-size:0.82rem;color:#94a3b8;">USB Ready • JS, C, C++, Python, Java, SQL</div>
+  </header>
+
+  <div class="container">
+    <aside>
+      <div class="card">
+        <h2>1. Piliin ang Language & Pattern</h2>
+
+        <label for="langSelect">Programming Language</label>
+        <select id="langSelect">
+          <option value="javascript">JavaScript</option>
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
+          <option value="python">Python</option>
+          <option value="java">Java</option>
+          <option value="sql">SQL</option>
+        </select>
+
+        <label for="topicSelect">Karaniwang Kailangan sa ComLab</label>
+        <select id="topicSelect">
+          <option value="starter">Starter / Hello + Input-Output</option>
+          <option value="ifelse">If / Else Condition</option>
+          <option value="loop">For Loop & Array</option>
+          <option value="function">Function / Method</option>
+          <option value="calculator">Simple Calculator</option>
+          <option value="sorting">Sorting / Search</option>
+        </select>
+
+        <label for="promptInput">O mag-type ng keyword (hal. loop, array, if, sort, function)</label>
+        <input id="promptInput" type="text" placeholder="Hal. loop array, sort, if condition..." />
+
+        <div class="btn-row">
+          <button id="generateBtn" type="button">Generate Code</button>
+          <button id="checkBtn" class="secondary" type="button">Check Syntax</button>
+        </div>
+
+        <label>Quick Keywords</label>
+        <div class="chip-grid">
+          <span class="chip" data-kw="starter">Starter</span>
+          <span class="chip" data-kw="ifelse">If / Else</span>
+          <span class="chip" data-kw="loop">Loop + Array</span>
+          <span class="chip" data-kw="function">Function</span>
+          <span class="chip" data-kw="calculator">Calculator</span>
+          <span class="chip" data-kw="sorting">Sorting</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h2>2. Quick Syntax Cheat Sheet</h2>
+        <ul id="cheatSheet" class="syntax-list"></ul>
+      </div>
+    </aside>
+
+    <main>
+      <div class="card">
+        <h2>3. Generated / Editable Code</h2>
+        <textarea id="codeEditor" class="code-area" spellcheck="false"></textarea>
+
+        <div class="btn-row">
+          <button id="copyBtn" class="success" type="button">Copy Code</button>
+          <button id="downloadSnippetBtn" class="secondary" type="button">Download Code File</button>
+          <button id="clearBtn" class="secondary" type="button">Clear</button>
+        </div>
+        <div id="statusMsg" class="status-msg"></div>
+
+        <div id="checkerOutput" class="note-box">
+          <strong>Tip:</strong> Pindutin ang <b>Check Syntax</b> para makita ang mga karaniwang nakakalimutang semicolon (<code>;</code>), braces (<code>{ }</code>), o indentation reminders.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const SNIPPETS = {
+      javascript: {
+        ext: "js",
+        cheat: [
+          "Variable: <code>let x = 10;</code> o <code>const PI = 3.14;</code>",
+          "Print: <code>console.log(x);</code>",
+          "Condition: <code>if (x > 5) { ... } else { ... }</code>",
+          "Loop: <code>for (let i = 0; i < arr.length; i++) { ... }</code>"
+        ],
+        templates: {
+          starter: `// JavaScript Starter (Browser Console / Node.js)
+let studentName = "Juan";
+let score = 92;
+
+console.log("Student:", studentName);
+console.log("Score:", score);`,
+          ifelse: `// If / Else Condition sa JavaScript
+let grade = 88;
+
+if (grade >= 90) {
+  console.log("With Honors");
+} else if (grade >= 75) {
+  console.log("Passed");
+} else {
+  console.log("Failed");
+}`,
+          loop: `// For Loop at Array sa JavaScript
+const numbers = [10, 20, 30, 40, 50];
+let sum = 0;
+
+for (let i = 0; i < numbers.length; i++) {
+  sum += numbers[i];
+  console.log("Index " + i + ":", numbers[i]);
+}
+
+console.log("Total Sum:", sum);`,
+          function: `// Function sa JavaScript
+function computeAverage(a, b, c) {
+  return (a + b + c) / 3;
+}
+
+const avg = computeAverage(85, 90, 88);
+console.log("Average:", avg.toFixed(2));`,
+          calculator: `// Simple Calculator Function sa JavaScript
+function calculate(a, b, op) {
+  if (op === "+") return a + b;
+  if (op === "-") return a - b;
+  if (op === "*") return a * b;
+  if (op === "/") return b !== 0 ? a / b : "Cannot divide by zero";
+  return "Invalid operator";
+}
+
+console.log(calculate(12, 4, "+"));
+console.log(calculate(12, 4, "/"));`,
+          sorting: `// Sorting Numbers sa JavaScript
+const scores = [78, 95, 62, 88, 91];
+const ascending = [...scores].sort((a, b) => a - b);
+const descending = [...scores].sort((a, b) => b - a);
+
+console.log("Ascending:", ascending);
+console.log("Descending:", descending);`
+        }
+      },
+      c: {
+        ext: "c",
+        cheat: [
+          "Header: <code>#include &lt;stdio.h&gt;</code>",
+          "Entry point: <code>int main(void) { ... return 0; }</code>",
+          "Input: <code>scanf(\"%d\", &amp;x);</code> (may <code>&amp;</code>)",
+          "Print: <code>printf(\"%d\\n\", x);</code>"
+        ],
+        templates: {
+          starter: `#include <stdio.h>
+
+int main(void) {
+    int age;
+    printf("Enter age: ");
+    scanf("%d", &age);
+
+    printf("Your age is %d\n", age);
+    return 0;
+}`,
+          ifelse: `#include <stdio.h>
+
+int main(void) {
+    int score;
+    printf("Enter score (0-100): ");
+    scanf("%d", &score);
+
+    if (score >= 75) {
+        printf("Passed\n");
+    } else {
+        printf("Failed\n");
+    }
+
+    return 0;
+}`,
+          loop: `#include <stdio.h>
+
+int main(void) {
+    int nums[5] = {5, 10, 15, 20, 25};
+    int sum = 0;
+
+    for (int i = 0; i < 5; i++) {
+        sum += nums[i];
+        printf("nums[%d] = %d\n", i, nums[i]);
+    }
+
+    printf("Sum = %d\n", sum);
+    return 0;
+}`,
+          function: `#include <stdio.h>
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int main(void) {
+    int result = add(7, 8);
+    printf("Result: %d\n", result);
+    return 0;
+}`,
+          calculator: `#include <stdio.h>
+
+int main(void) {
+    double a, b;
+    char op;
+
+    printf("Enter expression (e.g. 5 + 3): ");
+    scanf("%lf %c %lf", &a, &op, &b);
+
+    if (op == '+') printf("Result: %.2lf\n", a + b);
+    else if (op == '-') printf("Result: %.2lf\n", a - b);
+    else if (op == '*') printf("Result: %.2lf\n", a * b);
+    else if (op == '/') {
+        if (b != 0) printf("Result: %.2lf\n", a / b);
+        else printf("Error: Division by zero\n");
+    } else {
+        printf("Invalid operator\n");
+    }
+
+    return 0;
+}`,
+          sorting: `#include <stdio.h>
+
+int main(void) {
+    int arr[5] = {42, 12, 89, 5, 30};
+    int n = 5;
+
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("Sorted: ");
+    for (int i = 0; i < n; i++) printf("%d ", arr[i]);
+    printf("\n");
+    return 0;
+}`
+        }
+      },
+      cpp: {
+        ext: "cpp",
+        cheat: [
+          "Header: <code>#include &lt;iostream&gt;</code>",
+          "Output: <code>std::cout &lt;&lt; x &lt;&lt; \"\\n\";</code>",
+          "Input: <code>std::cin &gt;&gt; x;</code>",
+          "Main: <code>int main() { ... return 0; }</code>"
+        ],
+        templates: {
+          starter: `#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string name;
+    cout << "Enter your name: ";
+    cin >> name;
+
+    cout << "Hello, " << name << "!" << endl;
+    return 0;
+}`,
+          ifelse: `#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter a number: ";
+    cin >> n;
+
+    if (n > 0) {
+        cout << "Positive" << endl;
+    } else if (n < 0) {
+        cout << "Negative" << endl;
+    } else {
+        cout << "Zero" << endl;
+    }
+
+    return 0;
+}`,
+          loop: `#include <iostream>
+using namespace std;
+
+int main() {
+    int arr[4] = {2, 4, 6, 8};
+
+    for (int i = 0; i < 4; i++) {
+        cout << "Value " << i << ": " << arr[i] << endl;
+    }
+
+    return 0;
+}`,
+          function: `#include <iostream>
+using namespace std;
+
+int square(int x) {
+    return x * x;
+}
+
+int main() {
+    cout << "Square of 6 is " << square(6) << endl;
+    return 0;
+}`,
+          calculator: `#include <iostream>
+using namespace std;
+
+int main() {
+    double a, b;
+    char op;
+    cout << "Enter num1, operator (+,-,*,/), num2: ";
+    cin >> a >> op >> b;
+
+    switch (op) {
+        case '+': cout << a + b << endl; break;
+        case '-': cout << a - b << endl; break;
+        case '*': cout << a * b << endl; break;
+        case '/':
+            if (b != 0) cout << a / b << endl;
+            else cout << "Division by zero!" << endl;
+            break;
+        default: cout << "Invalid operator" << endl;
+    }
+
+    return 0;
+}`,
+          sorting: `#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int arr[] = {34, 7, 23, 32, 5};
+    int n = 5;
+
+    sort(arr, arr + n);
+
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+    return 0;
+}`
+        }
+      },
+      python: {
+        ext: "py",
+        cheat: [
+          "Walang semicolon (<code>;</code>); mahalaga ang <strong>indentation</strong> (4 spaces).",
+          "Print: <code>print(\"Hello\")</code>",
+          "Input (string): <code>name = input(\"Name: \")</code>",
+          "Input (int): <code>age = int(input(\"Age: \"))</code>"
+        ],
+        templates: {
+          starter: `name = input("Enter your name: ")
+age = int(input("Enter your age: "))
+
+print(f"Hi {name}, you are {age} years old.")`,
+          ifelse: `grade = int(input("Enter grade: "))
+
+if grade >= 90:
+    print("With Honors")
+elif grade >= 75:
+    print("Passed")
+else:
+    print("Failed")`,
+          loop: `items = ["apple", "banana", "mango"]
+
+for idx, item in enumerate(items):
+    print(f"{idx}: {item}")`,
+          function: `def compute_area(width, height):
+    return width * height
+
+print("Area:", compute_area(5, 8))`,
+          calculator: `a = float(input("First number: "))
+op = input("Operator (+, -, *, /): ")
+b = float(input("Second number: "))
+
+if op == "+":
+    print("Result:", a + b)
+elif op == "-":
+    print("Result:", a - b)
+elif op == "*":
+    print("Result:", a * b)
+elif op == "/":
+    print("Result:", a / b if b != 0 else "Cannot divide by zero")
+else:
+    print("Invalid operator")`,
+          sorting: `nums = [45, 12, 89, 3, 27]
+print("Ascending:", sorted(nums))
+print("Descending:", sorted(nums, reverse=True))`
+        }
+      },
+      java: {
+        ext: "java",
+        cheat: [
+          "Class name dapat kapareho ng filename (hal. <code>Main.java</code>).",
+          "Main method: <code>public static void main(String[] args)</code>",
+          "Print: <code>System.out.println(\"Hi\");</code>",
+          "Input: <code>Scanner sc = new Scanner(System.in);</code>"
+        ],
+        templates: {
+          starter: `import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter name: ");
+        String name = sc.nextLine();
+
+        System.out.println("Hello, " + name);
+        sc.close();
+    }
+}`,
+          ifelse: `public class Main {
+    public static void main(String[] args) {
+        int score = 80;
+        if (score >= 75) {
+            System.out.println("Passed");
+        } else {
+            System.out.println("Failed");
+        }
+    }
+}`,
+          loop: `public class Main {
+    public static void main(String[] args) {
+        int[] nums = {10, 20, 30, 40};
+        int sum = 0;
+
+        for (int n : nums) {
+            sum += n;
+            System.out.println("Num: " + n);
+        }
+        System.out.println("Sum: " + sum);
+    }
+}`,
+          function: `public class Main {
+    static int add(int a, int b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Sum = " + add(15, 25));
+    }
+}`,
+          calculator: `public class Main {
+    public static void main(String[] args) {
+        double a = 10, b = 5;
+        char op = '*';
+
+        if (op == '+') System.out.println(a + b);
+        else if (op == '-') System.out.println(a - b);
+        else if (op == '*') System.out.println(a * b);
+        else if (op == '/') System.out.println(b != 0 ? (a / b) : "Divide by zero");
+    }
+}`,
+          sorting: `import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] nums = {50, 10, 40, 20, 30};
+        Arrays.sort(nums);
+        System.out.println(Arrays.toString(nums));
+    }
+}`
+        }
+      },
+      sql: {
+        ext: "sql",
+        cheat: [
+          "Query: <code>SELECT col1, col2 FROM table_name WHERE condition;</code>",
+          "Insert: <code>INSERT INTO table_name (col1, col2) VALUES ('a', 1);</code>",
+          "Update: <code>UPDATE table_name SET col1 = 'b' WHERE id = 1;</code>",
+          "Delete: <code>DELETE FROM table_name WHERE id = 1;</code>"
+        ],
+        templates: {
+          starter: `-- Create Table & Select Starter
+CREATE TABLE students (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    grade INT
+);
+
+INSERT INTO students (id, name, grade) VALUES (1, 'Juan Dela Cruz', 90);
+SELECT * FROM students;`,
+          ifelse: `-- CASE WHEN Condition sa SQL
+SELECT name, grade,
+  CASE
+    WHEN grade >= 90 THEN 'With Honors'
+    WHEN grade >= 75 THEN 'Passed'
+    ELSE 'Failed'
+  END AS remarks
+FROM students;`,
+          loop: `-- Group By & Aggregate Functions
+SELECT course, COUNT(*) AS total_students, AVG(grade) AS avg_grade
+FROM students
+GROUP BY course
+HAVING AVG(grade) >= 75;`,
+          function: `-- Inner Join Example
+SELECT s.name, c.course_name
+FROM students s
+INNER JOIN courses c ON s.course_id = c.id;`,
+          calculator: `-- Computed Columns sa SQL
+SELECT item_name, price, quantity, (price * quantity) AS subtotal
+FROM order_items;`,
+          sorting: `-- ORDER BY Sorting sa SQL
+SELECT name, grade
+FROM students
+ORDER BY grade DESC, name ASC;`
+        }
+      }
+    };
+
+    const langSelect = document.getElementById("langSelect");
+    const topicSelect = document.getElementById("topicSelect");
+    const promptInput = document.getElementById("promptInput");
+    const codeEditor = document.getElementById("codeEditor");
+    const cheatSheet = document.getElementById("cheatSheet");
+    const checkerOutput = document.getElementById("checkerOutput");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function matchTopicFromPrompt(text) {
+      const q = text.toLowerCase();
+      if (q.includes("sort") || q.includes("order") || q.includes("search")) return "sorting";
+      if (q.includes("loop") || q.includes("for") || q.includes("while") || q.includes("array") || q.includes("list")) return "loop";
+      if (q.includes("if") || q.includes("else") || q.includes("cond") || q.includes("grade")) return "ifelse";
+      if (q.includes("func") || q.includes("method") || q.includes("def") || q.includes("join")) return "function";
+      if (q.includes("calc") || q.includes("math") || q.includes("add") || q.includes("plus")) return "calculator";
+      if (q.includes("start") || q.includes("hello") || q.includes("input") || q.includes("scan") || q.includes("cin")) return "starter";
+      return null;
+    }
+
+    function renderCheatSheet() {
+      const lang = langSelect.value;
+      cheatSheet.innerHTML = SNIPPETS[lang].cheat.map(item => `<li>${item}</li>`).join("");
+    }
+
+    function generateCode() {
+      const lang = langSelect.value;
+      const inferred = matchTopicFromPrompt(promptInput.value);
+      const topic = inferred || topicSelect.value;
+      if (inferred) topicSelect.value = inferred;
+
+      codeEditor.value = SNIPPETS[lang].templates[topic] || SNIPPETS[lang].templates.starter;
+      renderCheatSheet();
+      setStatus(`Na-load ang ${lang.toUpperCase()} (${topic}) template.`);
+      checkSyntax();
+    }
+
+    function checkSyntax() {
+      const code = codeEditor.value;
+      const lang = langSelect.value;
+      const issues = [];
+
+      const openCurly = (code.match(/\{/g) || []).length;
+      const closeCurly = (code.match(/\}/g) || []).length;
+      const openParen = (code.match(/\(/g) || []).length;
+      const closeParen = (code.match(/\)/g) || []).length;
+
+      if (!["python", "sql"].includes(lang) && openCurly !== closeCurly) {
+        issues.push(`Hindi tugma ang curly braces { }: ${openCurly} open vs ${closeCurly} close.`);
+      }
+      if (openParen !== closeParen) {
+        issues.push(`Hindi tugma ang parentheses ( ): ${openParen} open vs ${closeParen} close.`);
+      }
+
+      if (["c", "cpp", "java"].includes(lang)) {
+        const lines = code.split("\n");
+        lines.forEach((rawLine, idx) => {
+          const line = rawLine.trim();
+          if (
+            !line ||
+            line.startsWith("//") ||
+            line.startsWith("#") ||
+            line.endsWith("{") ||
+            line.endsWith("}") ||
+            line.endsWith(";") ||
+            /^(if|else|for|while|switch|public class|public static void main|int main)/.test(line)
+          ) return;
+
+          if (!line.endsWith(")") && !line.endsWith(":")) {
+            issues.push(`Line ${idx + 1}: Baka kulang ng semicolon (;) sa dulo -> <code>${escapeHtml(line)}</code>`);
+          }
+        });
+      }
+
+      if (lang === "python" && code.includes(";")) {
+        issues.push("Paalala: Hindi kailangan ng semicolon (;) sa Python.");
+      }
+
+      if (issues.length === 0) {
+        checkerOutput.style.borderLeftColor = "var(--accent-2)";
+        checkerOutput.style.color = "#bbf7d0";
+        checkerOutput.innerHTML = "<strong>Syntax Check:</strong> Walang obvious na brace/parenthesis mismatch. I-compile o i-run pa rin sa compiler/interpreter ng comlab para sa exact runtime/type check.";
+      } else {
+        checkerOutput.style.borderLeftColor = "var(--warn)";
+        checkerOutput.style.color = "#fde68a";
+        checkerOutput.innerHTML = `<strong>Mga Dapat I-check:</strong><ul class="syntax-list">${issues.map(i => `<li>${i}</li>`).join("")}</ul>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function setStatus(msg) {
+      statusMsg.textContent = msg;
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", generateCode);
+    document.getElementById("checkBtn").addEventListener("click", checkSyntax);
+    langSelect.addEventListener("change", generateCode);
+    topicSelect.addEventListener("change", generateCode);
+
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const kw = chip.getAttribute("data-kw");
+        topicSelect.value = kw;
+        promptInput.value = kw;
+        generateCode();
+      });
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(codeEditor.value);
+        setStatus("Na-copy na ang code sa clipboard!");
+      } catch {
+        codeEditor.select();
+        document.execCommand("copy");
+        setStatus("Na-select/na-copy ang code.");
+      }
+    });
+
+    document.getElementById("downloadSnippetBtn").addEventListener("click", () => {
+      const ext = SNIPPETS[langSelect.value].ext;
+      const blob = new Blob([codeEditor.value], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `snippet.${ext}`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setStatus(`Na-download ang snippet.${ext}`);
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      codeEditor.value = "";
+      setStatus("Na-clear ang editor.");
+      checkSyntax();
+    });
+
+    generateCode();
+  </script>
+</body>
+</html>
