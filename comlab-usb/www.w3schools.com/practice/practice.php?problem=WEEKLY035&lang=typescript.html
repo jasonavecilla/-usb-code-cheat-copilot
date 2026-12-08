@@ -1,0 +1,3810 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<title>Practice TypeScript Strings - Reverse Each Word</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(function () {
+  var p = new URLSearchParams(location.search), c = p.get('problem'), w = p.get('weekly_preview');
+  if (!c || !window.fetch) return;
+  var u = '/practice/get_problem.php?problem=' + encodeURIComponent(c) + '&lang=' + encodeURIComponent(p.get('lang') || 'python');
+  if (w) u += '&weekly_preview=' + encodeURIComponent(w);
+  var r = fetch(u).then(function (res) { if (!res.ok) throw new Error('Problem not found'); return res.json(); });
+  r.catch(function () {});
+  window.w3sEarlyProblem = { url: u, req: r };
+})();
+</script>
+<script data-cfasync=false data-no-optimize=1 data-wpmeteor-nooptimize=true nowprocket>window.FAST_CMP_OPTIONS={domainUid:"849c868d-5fd6-58f9-8963-b1468ae3b279",countryCode:"NO",jurisdiction:"tcfeuv2",customOpener: true,policyUrl:"https://www.w3schools.com/about/about_privacy.asp",displaySynchronous:!1,publisherName:"W3Schools",publisherLogo:function(r){return r.createElement("img",{src:"https://www.w3schools.com/images/w3schools_logo_500_04AA6D.webp",height:"40"})},bootstrap:{excludedIABVendors:[],excludedGoogleVendors:[]},custom:{vendors:[]},},function(){var o={484:function(r){window.FAST_CMP_T0=Date.now(),window.FAST_CMP_QUEUE={},window.FAST_CMP_QUEUE_ID=0,r.exports={name:"light",handler:function(){var r=Array.prototype.slice.call(arguments);if(!r.length)return Object.values(window.FAST_CMP_QUEUE);"ping"===r[0]?"function"==typeof r[2]&&r[2]({cmpLoaded:!1,cmpStatus:"stub",apiVersion:"2.0",cmpId:parseInt("388",10)}):window.FAST_CMP_QUEUE[window.FAST_CMP_QUEUE_ID++]=r}}}},n={};function e(r){return(e="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(r){return typeof r}:function(r){return r&&"function"==typeof Symbol&&r.constructor===Symbol&&r!==Symbol.prototype?"symbol":typeof r})(r)}var r,a=function r(e){var a=n[e];if(void 0!==a)return a.exports;var t=n[e]={exports:{}};return o[e](t,t.exports,r),t.exports}(484),i="__tcfapiLocator",c=window,t=c;for(;t;){try{if(t.frames[i]){r=t;break}}catch(o){}if(t===c.top)break;t=t.parent}if("custom"!==c.FAST_CMP_HANDLER)for(var s in r?(c.__tcfapi=a.handler,c.FAST_CMP_HANDLER=a.name):(function r(){var e=c.document,a=!!c.frames[i];if(!a)if(e.body){var t=e.createElement("iframe");t.style.cssText="display:none",t.name=i,e.body.appendChild(t)}else setTimeout(r,5);return!a}(),c.__tcfapi=a.handler,c.FAST_CMP_HANDLER=a.name,c.addEventListener("message",function(t){var o="string"==typeof t.data,r={};if(o)try{r=JSON.parse(t.data)}catch(t){}else r=t.data;var n="object"===e(r)?r.__tcfapiCall:null;n&&window.__tcfapi(n.command,n.version,function(r,e){var a={__tcfapiReturn:{returnValue:r,success:e,callId:n.callId}};t&&t.source&&t.source.postMessage&&t.source.postMessage(o?JSON.stringify(a):a,"*")},n.parameter)},!1)),window.FAST_CMP_QUEUE||{})c.__tcfapi.apply(null,window.FAST_CMP_QUEUE[s])}()</script>
+<script data-cfasync=false data-no-optimize=1 data-wpmeteor-nooptimize=true nowprocket async charset=UTF-8 src=https://static.fastcmp.com/fast-cmp-stub.js></script><script src="/lib/uic.js?v=1.0.12"></script>
+<script data-cfasync="false" type="text/javascript">
+var subjectFolder = "practice";
+</script>
+<script src="/lib/uic_prov.v1.5.6.js"></script>
+<script data-cfasync="false" type="text/javascript">
+uic_prov_pre("practice","",subjectFolder);
+</script>
+<meta name="description" content="Reverse the letters inside every word, but keep the words in place. Medium TypeScript practice problem with instant feedback.">
+<link rel="canonical" href="https://www.w3schools.com/practice/practice.php?problem=WEEKLY035&amp;lang=typescript">
+<!-- Open Graph / Social Media -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.w3schools.com/practice/practice.php?problem=WEEKLY035&amp;lang=typescript">
+<meta property="og:title" content="Practice TypeScript Strings - Reverse Each Word">
+<meta property="og:description" content="Reverse the letters inside every word, but keep the words in place. Medium TypeScript practice problem with instant feedback.">
+<meta property="og:image" content="https://www.w3schools.com/practice/img_practice_share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://www.w3schools.com/practice/practice.php?problem=WEEKLY035&amp;lang=typescript">
+<meta name="twitter:title" content="Practice TypeScript Strings - Reverse Each Word">
+<meta name="twitter:description" content="Reverse the letters inside every word, but keep the words in place. Medium TypeScript practice problem with instant feedback.">
+<meta name="twitter:image" content="https://www.w3schools.com/practice/img_practice_share.png">
+<link rel="icon" href="https://www.w3schools.com/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest" crossorigin="use-credentials">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#04aa6d">
+<meta name="msapplication-TileColor" content="#00a300">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="/lib/fonts/fontawesome.woff2?14663396" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/lib/fonts/source-code-pro-v14-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/lib/topnav/main.v1.0.158.css">
+<link rel="stylesheet" href="/lib/my-learning/main.v1.0.109.css">
+<link rel="stylesheet" href="/lib/w3css/w3css.v6.0.5.css">
+<link rel="stylesheet" href="/lib/w3schools/main.v1.0.8.css">
+<link rel="stylesheet" href="/lib/codemirror.css">
+<link rel="stylesheet" href="/lib/sparteo.css?v=1.0.6">
+<script>
+(function () {
+  function readPref() {
+    try {
+      var m = document.cookie.match(/(?:^|;\s*)w3s\.theme=([^;]+)/);
+      if (m) return decodeURIComponent(m[1]).toLowerCase();
+      var p = localStorage.getItem('preferredpagemode')
+           || localStorage.getItem('preferredmode');
+      return (p || '').toLowerCase();
+    } catch (_) { return ''; }
+  }
+  function apply() {
+    var isDark = readPref() === 'dark';
+    var b = document.body, h = document.documentElement;
+    if (isDark) {
+      h.classList.add('darkpagetheme');
+      if (b) b.classList.add('darkpagetheme');
+    } else {
+      h.classList.remove('darkpagetheme');
+      if (b) b.classList.remove('darkpagetheme');
+    }
+  }
+  apply();
+  document.addEventListener('DOMContentLoaded', apply);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) apply();
+  });
+  window.addEventListener('storage', function (e) {
+    if (!e.key || e.key === 'preferredpagemode' || e.key === 'preferredmode') apply();
+  });
+})();
+</script>
+<!-- Google Tag Manager -->
+<script>
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KTCFC3S');
+</script>
+<!-- End Google Tag Manager -->
+<script src="/lib/common-deps/main.v1.0.24.js"></script>
+<script src="/lib/user-session/main.v1.0.55.js"></script>
+<script>
+  PracticeState = {
+    '_xpIncreased': null
+  };
+
+  MyLearningConfig = {
+    'loadSharedApiForAuthenticatedUser': true
+  };
+</script>
+<script src="/lib/my-learning/main.v1.0.109.js"></script>
+<script src="/lib/account/modal-auth.js?update=20260415"></script>
+<script src="/lib/account/auth-bar.js?update=20260415"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Source Sans Pro', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fff;
+  color: #333;
+}
+
+/* ── Tooltip (matching exercise style) ── */
+.practice-tooltip {
+  position: fixed;
+  background: #fff;
+  color: #2D3748;
+  font-family: 'Source Sans Pro Topnav', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  white-space: nowrap;
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  display: none;
+}
+
+/* ── Top bar (matches workspace.php light design) ── */
+.topbar {
+  height: 56px;
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  z-index: 100;
+  position: relative;
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.topbar-logo {
+  color: #04AA6D;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+}
+.topbar-menu-btn {
+  background: none;
+  border: none;
+  color: #2D3748;
+  font-size: 23px;
+  cursor: pointer;
+  padding: 8px 10px;
+  line-height: 1;
+  border-radius: 5px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.topbar-menu-btn:hover { background: #f0f0f0; }
+.topbar-title {
+  color: #2D3748;
+  font-size: 20px;
+  font-weight: 400;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 60%;
+  text-align: center;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.topbar-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge-lang {
+  background: #04AA6D;
+  color: #fff;
+}
+.badge-diff {
+  border: 1px solid #FFC0CB;
+  color: #d6336c;
+}
+.badge-points {
+  background: #f0a030;
+  color: #fff;
+}
+.topbar-close {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 36px;
+  line-height: 36px;
+  cursor: pointer;
+  padding: 0 10px 4px 10px;
+  border-radius: 5px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.topbar-close:hover { color: #2D3748; background: #f0f0f0; }
+.topbar-signin {
+  display: inline-block;
+  padding: 5px 20px;
+  background: #04AA6D;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 17px;
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'Source Sans Pro Topnav', sans-serif;
+}
+.topbar-signin:hover { background: #059862; color: #fff !important; text-decoration: none; }
+.lang-select {
+  background: #3a3a4a;
+  color: #ccc;
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+.lang-select:hover { border-color: #04AA6D; }
+
+/* ── Sidebar menu (matches workspace.php light design) ── */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,.25);
+  z-index: 200;
+}
+.sidebar-overlay.open { display: block; }
+.sidebar {
+  position: fixed;
+  top: 0; left: -390px; bottom: 0;
+  width: 380px;
+  background: #fff;
+  z-index: 300;
+  transition: left .25s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid #e0e0e0;
+  box-shadow: 2px 0 8px rgba(0,0,0,.06);
+}
+.sidebar.open { left: 0; }
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 56px;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0;
+}
+.sidebar-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sidebar-close {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.sidebar-close:hover { color: #2D3748; }
+.sidebar-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e0e0e0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.sidebar-title-text {
+  color: #2D3748;
+  font-size: 18px;
+  font-weight: 600;
+}
+.sidebar-title-count {
+  color: #6b7280;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.sidebar-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  color: #2D3748;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background .1s;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+.sidebar-item:hover { background: #f5f5f5; }
+.sidebar-item.active {
+  background: #04AA6D14;
+  color: #04AA6D;
+  border-left-color: #04AA6D;
+  font-weight: 600;
+}
+.sidebar-item.completed .sidebar-item-name {
+  color: #04AA6D;
+}
+.sidebar-check {
+  color: #04AA6D;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.sidebar-item-name { flex: 1; min-width: 0; }
+.sidebar-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.sidebar-pill-cat {
+  background: #f0f0f0;
+  color: #6b7280;
+  text-transform: capitalize;
+}
+.sidebar-pill-diff-easy {
+  background: rgba(4,170,109,.12);
+  color: #04AA6D;
+}
+.sidebar-pill-diff-medium {
+  background: rgba(245,127,23,.15);
+  color: #c2570c;
+}
+.sidebar-pill-diff-hard {
+  background: rgba(198,40,40,.12);
+  color: #c62828;
+}
+.sidebar-pill-xp {
+  background: rgba(4,170,109,.15);
+  color: #04AA6D;
+}
+.sidebar-item.active .sidebar-pill-cat {
+  background: rgba(4,170,109,.12);
+  color: #04AA6D;
+}
+.sidebar-item.active .sidebar-pill-xp {
+  background: rgba(4,170,109,.25);
+  color: #04AA6D;
+}
+.sidebar-pill-lock {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+  background: none;
+  color: #9ca3af;
+}
+
+/* ── Main layout ── */
+.main {
+  display: flex;
+  height: calc(100vh - 56px);
+  gap: 8px;
+  background: #f0f0f0;
+}
+
+/* ── Left panel ── */
+.left-panel {
+  width: 30%; min-width: 280px; max-width: 520px;
+  display: flex; flex-direction: column; overflow: hidden;
+  position: relative; background: #fff;
+}
+.tab-bar {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #e0e0e0;
+  background: #f0f0f0;
+  padding: 6px 12px 0 0;
+  gap: 2px;
+  flex-shrink: 0;
+  z-index: 10;
+  min-height: 44px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.tab {
+  display: flex; align-items: center; gap: 6px;
+  background: transparent; color: #475569; border: 0;
+  padding: 12px 16px; cursor: pointer;
+  font: 600 14px 'Segoe UI', Arial, sans-serif;
+  border-radius: 6px 6px 0 0;
+  transition: background .15s, color .15s;
+  white-space: nowrap;
+}
+.tab:hover { color: #1f2937; }
+.tab.active {
+  background: #fff;
+  color: #1f2937;
+}
+.problem-body {
+  padding: 15px 32px;
+  line-height: 1.5;
+  font-size: 16px;
+  font-family: 'Segoe UI', -apple-system, Arial, Verdana, sans-serif;
+  color: #2D3748;
+  flex: 1;
+  overflow-y: auto;
+}
+.problem-body h1 {
+  font-size: 28px;
+  color: #000;
+  margin: 10px 0;
+  font-weight: 400;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.problem-body h2 {
+  font-size: 22px;
+  font-weight: 400;
+  margin: 10px 0;
+  color: #000;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.problem-body h3 { font-size: 16px; font-weight: 600; margin: 14px 0 6px; color: #2D3748; }
+.problem-body p { margin-top: 1em; margin-bottom: 1em; font-size: 16px; color: #2D3748; }
+.problem-body ul, .problem-body ol { margin: 0 0 14px 20px; }
+.problem-body li { margin-bottom: 6px; font-size: 16px; color: #2D3748; }
+.problem-body strong { color: #1a202c; }
+.problem-body code.w3-codespan, .problem-body code {
+  font-family: Consolas, Menlo, 'courier new', monospace;
+  font-size: 100%;
+  color: crimson;
+  background-color: rgba(222,222,222,0.3);
+  padding-left: 4px;
+  padding-right: 4px;
+  border: none;
+  border-radius: 0;
+}
+.example-block {
+  background: #E7E9EB;
+  border-left: none;
+  padding: 8px 20px;
+  margin: 20px 0;
+  border-radius: 5px;
+}
+.example-block h2 {
+  font-size: 20px;
+  font-weight: 400;
+  margin: 12px 0 8px;
+  border: none;
+  padding: 0;
+}
+.example-label {
+  font-size: 15px;
+  color: #000;
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+.example-io {
+  background: #000;
+  color: #fff;
+  padding: 12px 16px;
+  border-left: none;
+  border-radius: 0;
+  font-family: Consolas, Menlo, 'courier new', monospace;
+  font-size: 15px;
+  margin: 8px 0 12px;
+  white-space: pre;
+  word-wrap: break-word;
+}
+
+/* ── Hint with caret ── */
+.hint-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #04AA6D;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 12px;
+  user-select: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+}
+.hint-toggle:hover { opacity: .8; }
+.hint-caret {
+  display: inline-block;
+  transition: transform .2s;
+  font-size: 10px;
+}
+.hint-caret.open { transform: rotate(90deg); }
+.hint-box {
+  display: none;
+  background: #fffbe6;
+  border-left: 3px solid #f0c040;
+  padding: 12px 16px;
+  margin: 10px 0;
+  font-size: 14px;
+  border-radius: 0 4px 4px 0;
+}
+.hint-box.open { display: block; }
+
+/* ── Input section (left panel) ── */
+.input-section {
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+.input-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #282A35;
+  margin-bottom: 6px;
+}
+.input-help-btn {
+  padding: 0;
+  font-family: inherit;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #bbb;
+  background: #f5f5f5;
+  color: #888;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+.input-help-btn:hover { background: #e0e0e0; color: #333; }
+.input-help-tooltip {
+  display: none;
+  position: absolute;
+  left: 24px;
+  top: -4px;
+  background: #282A35;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 400;
+  padding: 8px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+.input-help-tooltip.open { display: block; }
+.input-textarea {
+  width: 100%;
+  min-height: 28px;
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 12px;
+  background: #f0f0f0;
+  resize: none;
+  box-sizing: border-box;
+  line-height: 1.4;
+  overflow: hidden;
+  cursor: default;
+  color: #333;
+}
+
+.ref-link {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 20px;
+  background: #04AA6D;
+  color: #fff !important;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 16px;
+  border-radius: 4px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.ref-link:hover { background: #059862; }
+
+/* ── Right panel ── */
+.right-panel {
+  flex: 1; min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f8f9fa;
+}
+.editor-tab-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f0f0f0;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 6px 12px 0 0;
+  gap: 2px;
+  min-height: 44px;
+  flex-shrink: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.editor-tab {
+  display: flex; align-items: center; gap: 6px;
+  background: #fff; color: #1f2937; border: 0;
+  padding: 12px 16px; cursor: pointer;
+  font: 600 14px 'Segoe UI', Arial, sans-serif;
+  border-radius: 6px 6px 0 0;
+  white-space: nowrap;
+}
+.editor-code-badge {
+  color: #aaa;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-left: auto;
+  margin-right: 12px;
+  display: none;
+}
+.editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.editor-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-family: 'Source Sans Pro', sans-serif;
+  margin-left: 4px;
+}
+.editor-badge-lang { background: #04AA6D; color: #fff; }
+.editor-badge-diff { background: #3a3f4b; color: #fff; }
+.editor-badge-xp { background: #3a3f4b; color: #f0a030; font-size: 14px; }
+.btn-run {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 16px;
+  background: #04AA6D;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.btn-run:hover { background: #059862; }
+.btn-run:disabled { background: #555; cursor: not-allowed; }
+.btn-run svg { width: 14px; height: 14px; fill: #fff; }
+.btn-icon {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: #475569;
+  cursor: pointer;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+.btn-icon:hover { color: #1f2937; }
+.editor-wrapper {
+  flex: 1;
+  overflow: hidden;
+}
+.CodeMirror {
+  height: 100%;
+  font-size: 14px;
+  background: #1e1e2e;
+  font-family: Consolas, 'Courier New', monospace;
+}
+.CodeMirror-lines { padding: 14px 0; }
+.CodeMirror pre.CodeMirror-line,
+.CodeMirror pre.CodeMirror-line-like { padding-left: 14px; padding-right: 14px; }
+#panel-solution .CodeMirror {
+  height: auto;
+  border-radius: 6px;
+  min-height: 100px;
+}
+.CodeMirror-gutters {
+  background: #1e1e2e;
+  border-right: 1px solid #333;
+}
+.CodeMirror-linenumber { color: #555; text-align: right; padding: 0 8px 0 4px; }
+.cm-s-default .cm-keyword { color: #c678dd; }
+.cm-s-default .cm-string { color: #98c379; }
+.cm-s-default .cm-number { color: #d19a66; }
+.cm-s-default .cm-comment { color: #5c6370; font-style: italic; }
+.cm-s-default .cm-def { color: #61afef; }
+.cm-s-default .cm-variable { color: #abb2bf; }
+.cm-s-default .cm-variable-2 { color: #e06c75; }
+.cm-s-default .cm-variable-3, .cm-s-default .cm-type { color: #e5c07b; }
+.cm-s-default .cm-tag { color: #e06c75; }
+.cm-s-default .cm-meta { color: #61afef; }
+.cm-s-default .cm-attribute { color: #d19a66; }
+.cm-s-default .cm-property { color: #61afef; }
+.cm-s-default .cm-atom { color: #d19a66; }
+.cm-s-default .cm-builtin { color: #e5c07b; }
+.cm-s-default .cm-operator { color: #56b6c2; }
+.CodeMirror pre.CodeMirror-line,
+.CodeMirror pre.CodeMirror-line-like { color: #abb2bf; }
+.CodeMirror-cursor { border-left-color: #528bff; }
+.CodeMirror-selected { background: #3e4451 !important; }
+.CodeMirror-activeline-background { background: #2c313a; }
+
+/* ── Test Cases panel ── */
+.testcase-panel {
+  flex-shrink: 0;
+  background: #282A35;
+  border-top: 1px solid #3a3a4a;
+  display: flex;
+  flex-direction: column;
+  max-height: 45%;
+  min-height: 120px;
+}
+.testcase-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ccc;
+  border-bottom: 1px solid #3a3a4a;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+}
+.testcase-header:hover { color: #fff; }
+.testcase-toggle { font-size: 11px; color: #888; }
+.testcase-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid #3a3a4a;
+  flex-shrink: 0;
+  overflow-x: auto;
+  background: #2e303d;
+}
+.tc-tab {
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color .15s;
+}
+.tc-tab:hover { color: #ccc; }
+.tc-tab.active { color: #fff; border-bottom-color: #fff; }
+.tc-tab.pass.active { color: #04AA6D; border-bottom-color: #04AA6D; }
+.tc-tab.fail.active { color: #e06c75; border-bottom-color: #e06c75; }
+.tc-tab.pass { color: #04AA6D; }
+.tc-tab.fail { color: #e06c75; }
+.testcase-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 13px;
+  color: #ccc;
+}
+.testcase-content .placeholder {
+  color: #666;
+  text-align: center;
+  padding: 20px;
+}
+.testcase-content .loading {
+  color: #888;
+  text-align: center;
+  padding: 20px;
+}
+.loading-dots::after {
+  content: '';
+  animation: dots 1.5s steps(3, end) infinite;
+}
+@keyframes dots {
+  0%   { content: ''; }
+  33%  { content: '.'; }
+  66%  { content: '..'; }
+  100% { content: '...'; }
+}
+.tc-section { margin-bottom: 14px; }
+.tc-section-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #888;
+  margin-bottom: 6px;
+}
+.tc-output {
+  background: #1e1e2e;
+  padding: 8px 12px;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.tc-status { font-weight: 700; margin-bottom: 8px; }
+.tc-status.pass { color: #04AA6D; }
+.tc-status.fail { color: #e06c75; }
+
+/* ── Diff highlighting ── */
+.diff-added { background: rgba(4,170,109,.2); }
+.diff-removed { background: rgba(224,108,117,.2); }
+.diff-line { display: block; }
+.diff-char-add { background: rgba(224,108,117,.35); color: #e06c75; border-radius: 2px; }
+.diff-char-del { background: rgba(224,108,117,.35); color: #e06c75; border-radius: 2px; text-decoration: line-through; }
+
+/* ── Side-by-side output comparison ── */
+.output-compare {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+.output-compare .tc-section {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .output-compare { flex-direction: column; }
+}
+
+/* ── Custom input ── */
+.custom-input-area {
+  width: 100%;
+  background: #1e1e2e;
+  color: #ccc;
+  border: 1px solid #3a3a4a;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 13px;
+  resize: vertical;
+  min-height: 60px;
+  outline: none;
+}
+.custom-input-area:focus { border-color: #04AA6D; }
+.btn-run-custom {
+  margin-top: 8px;
+  padding: 6px 14px;
+  background: #3a3a4a;
+  color: #ccc;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-run-custom:hover { background: #4a4a5a; color: #fff; }
+
+/* ── Score bar ── */
+.score-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  margin-bottom: 8px;
+}
+.score-bar-fill {
+  flex: 1;
+  height: 6px;
+  background: #3a3a4a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.score-bar-inner {
+  height: 100%;
+  border-radius: 3px;
+  transition: width .3s;
+}
+.score-pct { font-size: 14px; font-weight: 700; }
+
+/* ── Bottom bar (matches workspace.php light design) ── */
+.bottombar {
+  height: 44px;
+  background: #E7E9EB;
+  border-top: 2px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 16px;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.btn-bottom {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.btn-reset {
+  background: #fff;
+  color: #475569;
+  border: 1px solid #cbd5e0;
+}
+.btn-reset:hover { background: #f1f5f9; color: #1f2937; border-color: #94a3b8; }
+.btn-submit { background: #04AA6D; color: #fff; }
+.btn-submit:hover { background: #059862; }
+.btn-submit:disabled { background: #555; cursor: not-allowed; }
+
+/* ── Error highlight ── */
+.cm-error-line { background: rgba(255, 0, 0, 0.15) !important; }
+
+/* ── Loading state ── */
+.loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 56px);
+  color: #888;
+  font-size: 16px;
+}
+.error-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 56px);
+  color: #ff4444;
+  font-size: 16px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Padlock icon (gray, reusable inline SVG via background) ── */
+.lock-icon {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23999'%3E%3Cpath d='M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM15.1 8H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z'/%3E%3C/svg%3E") no-repeat center center;
+  background-size: contain;
+  vertical-align: middle;
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+.lock-icon-sm { width: 14px; height: 14px; }
+.lock-icon-lg { width: 22px; height: 22px; }
+.lock-icon-white {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23999'%3E%3Cpath d='M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM15.1 8H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z'/%3E%3C/svg%3E");
+}
+
+/* ── Modal overlay ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 56px; left: 0; bottom: 0;
+  width: 100%;
+  background: rgba(0,0,0,.55);
+  z-index: 500;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal-overlay.center-modal {
+  top: 0; left: 0; width: 100%; bottom: 0;
+}
+
+/* ── Confetti & negative rain canvas ── */
+#confetti-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+.modal-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 32px;
+  max-width: 440px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 14px 40px rgba(0,0,0,.3);
+  position: relative;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+body .practice-auth-overlay {
+  z-index: 2147483647 !important;
+  position: fixed !important;
+  inset: 0 !important;
+}
+.practice-auth-overlay .practice-auth-modal,
+body .practice-auth-modal {
+  box-shadow: 0 14px 40px rgba(0,0,0,.3) !important;
+  border-radius: 12px !important;
+}
+.modal-box h3 {
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 12px;
+  color: #000;
+}
+.modal-box p {
+  font-size: 15px;
+  color: #555;
+  margin: 8px 0 20px;
+  line-height: 1.5;
+}
+.modal-box .lock-icon-lg {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+}
+.modal-btn {
+  display: inline-block;
+  padding: 8px 24px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  font-family: 'Source Sans Pro Topnav', sans-serif;
+  margin: 4px;
+  text-decoration: none;
+}
+.modal-btn-green { background: #04AA6D; color: #fff; }
+.modal-btn-green:hover { background: #059862; color: #fff !important; text-decoration: none; }
+.modal-btn-gray { background: #e0e0e0; color: #333; }
+.modal-btn-gray:hover { background: #d0d0d0; }
+.modal-btn-outline { background: none; border: 1px solid #ccc; color: #555; }
+.modal-btn-outline:hover { background: #f5f5f5; }
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #999;
+  cursor: pointer;
+}
+.modal-close:hover { color: #333; }
+
+/* ── Locked sidebar items ── */
+.sidebar-item.locked {
+  position: relative;
+  cursor: pointer;
+  color: #9ca3af;
+}
+.sidebar-item.locked:hover { background: #f5f5f5; color: #6b7280; }
+.sidebar-item.locked .lock-icon {
+  width: 19px;
+  height: 19px;
+  opacity: .7;
+}
+
+/* ── Locked problem overlay ── */
+.locked-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.85);
+  z-index: 10;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ── Submission items ── */
+.submission-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background .15s;
+}
+.submission-item:hover { background: #f8f8f8; }
+
+/* ── Completion slide-up panel ── */
+.completion-slideup {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 30%;
+  min-width: 280px;
+  max-width: 520px;
+  background: #fff;
+  border-top: 2px solid #e0e0e0;
+  box-shadow: 0 -4px 16px rgba(0,0,0,.1);
+  padding: 24px 32px;
+  text-align: center;
+  z-index: 50;
+  transform: translateY(100%);
+  transition: transform .35s ease, visibility 0s .35s;
+  max-height: 80%;
+  overflow-y: auto;
+  visibility: hidden;
+  pointer-events: none;
+}
+.completion-slideup.open {
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform .35s ease, visibility 0s 0s;
+}
+.completion-slideup .slideup-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #999;
+  cursor: pointer;
+}
+.completion-slideup .slideup-close:hover { color: #333; }
+
+/* ── Responsive ── */
+@media (max-width: 800px) {
+  .main { flex-direction: column; }
+  .left-panel { width: 100%; max-width: none; min-width: 0; height: 50vh; }
+  .right-panel { width: 100%; height: 50vh; }
+  .modal-overlay { width: 100%; }
+  .completion-slideup { width: 100%; min-width: 0; max-width: none; }
+  .topbar-title { font-size: 16px; max-width: 50%; }
+  .problem-body h1 { font-size: 24px; }
+  .problem-body h2 { font-size: 20px; }
+}
+@media (max-width: 720px) {
+  .editor-badge-lang { display: none; }
+}
+@media (max-width: 620px) {
+  .topbar-title { display: none; }
+}
+@media (max-width: 500px) {
+  .tab-submissions { display: none; }
+  .problem-body { padding: 16px; }
+  .problem-body h1 { font-size: 22px; }
+  .problem-body h2 { font-size: 18px; }
+}
+
+/* ============================================================
+   DARK MODE — applies when site-wide toggle adds
+   class="darkpagetheme" to <body>. Mirrors workspace.php so
+   practice and workspace pages feel coherent.
+   ============================================================ */
+
+/* Zone 0: page base */
+body.darkpagetheme { background: #0f172a; color: #e2e8f0; }
+
+/* Zone 1: topbar */
+body.darkpagetheme .topbar { background: #15202b; border-bottom-color: #2b3a4a; }
+body.darkpagetheme .topbar-menu-btn { color: #e2e8f0; }
+body.darkpagetheme .topbar-menu-btn:hover { background: #1e2a38; }
+body.darkpagetheme .topbar-title { color: #e2e8f0; }
+body.darkpagetheme .topbar-close { color: #9fb0c0; }
+body.darkpagetheme .topbar-close:hover { color: #e2e8f0; background: #1e2a38; }
+body.darkpagetheme .practice-tooltip {
+  background: #1b2733; color: #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0,0,0,.45);
+}
+/* .topbar-signin keeps W3Schools green — no override needed */
+body.darkpagetheme .badge-diff { border-color: #6b2c43; color: #f9a8c8; }
+
+/* Zone 2: sidebar overlay menu */
+body.darkpagetheme .sidebar-overlay { background: rgba(0,0,0,.5); }
+body.darkpagetheme .sidebar {
+  background: #15202b; border-right-color: #2b3a4a;
+  box-shadow: 2px 0 8px rgba(0,0,0,.4);
+}
+body.darkpagetheme .sidebar-header { border-bottom-color: #2b3a4a; }
+body.darkpagetheme .sidebar-close { color: #9fb0c0; }
+body.darkpagetheme .sidebar-close:hover { color: #e2e8f0; }
+body.darkpagetheme .sidebar-title { border-bottom-color: #2b3a4a; }
+body.darkpagetheme .sidebar-title-text { color: #e2e8f0; }
+body.darkpagetheme .sidebar-title-count { color: #9fb0c0; }
+body.darkpagetheme .sidebar-item { color: #cbd5e0; }
+body.darkpagetheme .sidebar-item:hover { background: #1b2733; }
+body.darkpagetheme .sidebar-item.active {
+  background: rgba(4,170,109,.18); color: #04AA6D;
+}
+body.darkpagetheme .sidebar-pill-cat { background: #2d3a47; color: #cbd5e0; }
+body.darkpagetheme .sidebar-pill-lock { color: #6b7280; }
+
+/* Zone 3: left instructions panel */
+body.darkpagetheme .left-panel {
+  background: #15202b; border-right-color: #2b3a4a;
+}
+body.darkpagetheme .tab-bar {
+  background: #1b2733; border-bottom-color: #2b3a4a;
+}
+body.darkpagetheme .editor-tab-bar {
+  background: #1b2733; border-bottom-color: #2b3a4a;
+}
+body.darkpagetheme .tab { color: #9fb0c0; background: transparent; }
+body.darkpagetheme .tab:hover { color: #e2e8f0; }
+body.darkpagetheme .tab.active { background: #15202b; color: #e2e8f0; }
+
+body.darkpagetheme .problem-body { color: #cbd5e0; }
+body.darkpagetheme .problem-body h1,
+body.darkpagetheme .problem-body h2 { color: #f3f4f6; }
+body.darkpagetheme .problem-body h3 { color: #e2e8f0; }
+body.darkpagetheme .problem-body p,
+body.darkpagetheme .problem-body li { color: #cbd5e0; }
+body.darkpagetheme .problem-body strong { color: #f3f4f6; }
+body.darkpagetheme .problem-body code,
+body.darkpagetheme .problem-body code.w3-codespan {
+  color: #f0a030; background-color: rgba(255,255,255,.08);
+}
+body.darkpagetheme .example-block { background: #1b2733; }
+body.darkpagetheme .example-label { color: #cbd5e0; }
+
+/* Zone 4: right panel chrome */
+body.darkpagetheme .right-panel { background: #0f172a; }
+body.darkpagetheme .editor-tab-bar {
+  background: #1b2733; border-bottom-color: #2b3a4a;
+}
+body.darkpagetheme .editor-tab { background: #15202b; color: #e2e8f0; }
+body.darkpagetheme .btn-icon { color: #9fb0c0; }
+body.darkpagetheme .btn-icon:hover { color: #e2e8f0; }
+
+/* Zone 5: bottom bar */
+body.darkpagetheme .bottombar {
+  background: #1b2733; border-top-color: #2b3a4a;
+}
+body.darkpagetheme .btn-reset {
+  background: #15202b; color: #cbd5e0; border-color: #2b3a4a;
+}
+body.darkpagetheme .btn-reset:hover {
+  background: #233242; color: #e2e8f0; border-color: #3a4d62;
+}
+
+/* Zone 6: testcase panel (dark already, but harmonize the borders) */
+body.darkpagetheme .testcase-panel {
+  background: #1b2733; border-top-color: #2b3a4a;
+}
+body.darkpagetheme .testcase-header { color: #cbd5e0; border-bottom-color: #2b3a4a; }
+body.darkpagetheme .testcase-header:hover { color: #e2e8f0; }
+body.darkpagetheme .testcase-tabs { border-bottom-color: #2b3a4a; background: #15202b; }
+body.darkpagetheme .tc-tab { color: #9fb0c0; }
+body.darkpagetheme .tc-tab:hover { color: #e2e8f0; }
+body.darkpagetheme .tc-tab.active { color: #e2e8f0; border-bottom-color: #e2e8f0; }
+body.darkpagetheme .testcase-content { color: #cbd5e0; }
+body.darkpagetheme .custom-input-area {
+  background: #0f172a; color: #e2e8f0; border-color: #2b3a4a;
+}
+body.darkpagetheme .btn-run-custom {
+  background: #233242; color: #cbd5e0;
+}
+body.darkpagetheme .btn-run-custom:hover { background: #2b3a4a; color: #e2e8f0; }
+
+/* Zone 7: modal overlays + boxes */
+body.darkpagetheme .modal-overlay { background: rgba(0,0,0,.65); }
+body.darkpagetheme .modal-box { background: #15202b; color: #cbd5e0; }
+body.darkpagetheme .modal-box h3 { color: #f3f4f6; }
+body.darkpagetheme .modal-box p { color: #cbd5e0; }
+body.darkpagetheme .modal-btn-gray { background: #233242; color: #cbd5e0; }
+body.darkpagetheme .modal-btn-gray:hover { background: #2b3a4a; }
+body.darkpagetheme .modal-btn-outline { background: none; border-color: #2b3a4a; color: #cbd5e0; }
+body.darkpagetheme .modal-btn-outline:hover { background: #1b2733; }
+body.darkpagetheme .modal-close { color: #9fb0c0; }
+body.darkpagetheme .modal-close:hover { color: #e2e8f0; }
+
+/* Zone 8: completion slideup */
+body.darkpagetheme .completion-slideup {
+  background: #15202b; border-top-color: #2b3a4a;
+  box-shadow: 0 -4px 16px rgba(0,0,0,.4);
+  color: #cbd5e0;
+}
+
+/* Zone 9: submission items / hint box */
+body.darkpagetheme .submission-item { border-bottom-color: #2b3a4a; }
+body.darkpagetheme .submission-item:hover { background: #1b2733; }
+body.darkpagetheme .hint-box {
+  background: rgba(240,192,64,.08);
+  border-left-color: #f0c040;
+  color: #fcd34d;
+}
+
+/* Zone 10: input section helpers */
+body.darkpagetheme .input-label { color: #e2e8f0; }
+body.darkpagetheme .input-help-btn {
+  background: #233242; color: #9fb0c0; border-color: #2b3a4a;
+}
+body.darkpagetheme .input-help-btn:hover { background: #2b3a4a; color: #e2e8f0; }
+body.darkpagetheme .input-textarea {
+  background: #15202b; color: #cbd5e0; border-color: #2b3a4a;
+}
+
+/* ============================================================
+   END DARK MODE
+   ============================================================ */
+</style>
+<script>
+var userLoggedOn = false;
+var userFrozen = false;    // logged in, but trial ended (plan 'closed')
+var userHasAccess = false; // may access problems beyond the free tier
+var _sessionReady = false;
+var _sessionStarted = false;
+function w3sOnLoad() {
+  if (_sessionStarted) return;
+  _sessionStarted = true;
+  UserSession.processUserSession({
+    context: 'Practice',
+    handleRedirection: true,
+    callback: function () {
+      userLoggedOn = UserSession.loggedIn === true;
+      userFrozen = userLoggedOn
+        && typeof UserSession.getUserSubscriptionPlan === 'function'
+        && String(UserSession.getUserSubscriptionPlan('free') || 'free').toLowerCase() === 'closed';
+      userHasAccess = userLoggedOn && !userFrozen;
+      _sessionReady = true;
+      updateSignInButton();
+      if (userLoggedOn) {
+        migrateLocalStorageToAPI();
+      }
+      if (problemCode) {
+        loadProblem(problemCode, currentLang);
+      }
+    }
+  });
+}
+document.addEventListener('DOMContentLoaded', w3sOnLoad);
+function updateSignInButton() {
+  var btn = document.getElementById('topbar-signin');
+  if (btn && userLoggedOn) {
+    btn.style.display = 'none';
+  }
+}
+</script>
+</head>
+<body class="" onload="w3sOnLoad()">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KTCFC3S"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- ── Sidebar overlay ── -->
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()" aria-hidden="true"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-header-left">
+      <a class="topbar-logo" href="https://www.w3schools.com" data-tip="Go to w3schools.com" aria-label="Go to w3schools.com"><i class="fa fa-logo" style="font-size:28px;color:#04AA6D" aria-hidden="true"></i></a>
+    </div>
+    <button type="button" class="sidebar-close" onclick="closeSidebar()" data-tip="Close menu" aria-label="Close menu"><span aria-hidden="true">&times;</span></button>
+  </div>
+  <div class="sidebar-title">
+    <span class="sidebar-title-text" id="sidebar-lang-title">Problems</span>
+    <span class="sidebar-title-count" id="sidebar-subtitle"></span>
+  </div>
+  <div class="sidebar-list" id="sidebar-list"></div>
+</div>
+
+<!-- ── Top bar ── -->
+<div class="topbar">
+  <div class="topbar-left">
+    <a class="topbar-logo" href="https://www.w3schools.com" data-tip="Go to w3schools.com" aria-label="Go to w3schools.com"><i class="fa fa-logo" style="font-size:36px;color:#04AA6D" aria-hidden="true"></i></a>
+    <button type="button" class="topbar-menu-btn" id="topbar-menu-btn" onclick="openSidebar()" data-tip="Menu" aria-label="Open menu"><span class="fa fa-menu" aria-hidden="true"></span></button>
+    <span class="topbar-title" id="topbar-title">Loading...</span>
+  </div>
+  <div class="topbar-right">
+    <a class="topbar-signin" id="topbar-signin" href="https://profile.w3schools.com/log-in" target="_blank" data-tip="Sign in to track your progress">Sign in</a>
+    <button type="button" class="topbar-close" onclick="closePractice()" data-tip="Close this window" aria-label="Close this window"><span aria-hidden="true">&times;</span></button>
+  </div>
+</div>
+
+<div class="practice-tooltip" id="practice-tooltip"></div>
+
+<!-- Confirm modal for Reset / Start over -->
+<div class="w3p-confirm-overlay" id="w3p-confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="w3p-confirm-title" hidden>
+  <div class="w3p-confirm-box">
+    <button type="button" class="w3p-confirm-close" id="w3p-confirm-cancel" aria-label="Cancel">&times;</button>
+    <h3 id="w3p-confirm-title" class="w3p-confirm-title">Start over?</h3>
+    <p class="w3p-confirm-body" id="w3p-confirm-body">This will clear all current progress and return you to step 1.</p>
+    <div class="w3p-confirm-actions">
+      <button type="button" class="w3p-confirm-btn w3p-confirm-cancel-btn" id="w3p-confirm-cancel-btn">Cancel</button>
+      <button type="button" class="w3p-confirm-btn w3p-confirm-confirm-btn" id="w3p-confirm-confirm-btn">Start Over</button>
+    </div>
+  </div>
+</div>
+<style>
+.w3p-confirm-overlay {
+  position: fixed; inset: 0; z-index: 2147483646;
+  background: rgba(0,0,0,.55);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.w3p-confirm-overlay[hidden] { display: none; }
+.w3p-confirm-box {
+  background: #fff; color: #1f2937;
+  border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.3);
+  width: 100%; max-width: 440px;
+  padding: 28px 28px 22px;
+  position: relative;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+body.darkpagetheme .w3p-confirm-box { background: #1e293b; color: #e2e8f0; }
+.w3p-confirm-close {
+  position: absolute; top: 12px; right: 12px;
+  background: none; border: 0; cursor: pointer;
+  font-size: 24px; color: #9ca3af; width: 32px; height: 32px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  transition: background .15s ease;
+}
+.w3p-confirm-close:hover { background: rgba(0,0,0,.08); color: #374151; }
+body.darkpagetheme .w3p-confirm-close:hover { background: rgba(255,255,255,.1); color: #f3f4f6; }
+.w3p-confirm-title { margin: 0 0 10px; font-size: 20px; font-weight: 700; }
+.w3p-confirm-body { margin: 0 0 24px; font-size: 14px; line-height: 1.5; color: #4b5563; }
+body.darkpagetheme .w3p-confirm-body { color: #cbd5e0; }
+.w3p-confirm-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.w3p-confirm-btn {
+  padding: 9px 22px; border-radius: 8px; cursor: pointer;
+  font: 600 14px 'Segoe UI', Arial, sans-serif; border: 1px solid transparent;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.w3p-confirm-cancel-btn { background: #fff; color: #1f2937; border-color: #d1d5db; }
+.w3p-confirm-cancel-btn:hover { background: #f3f4f6; }
+body.darkpagetheme .w3p-confirm-cancel-btn { background: #334155; color: #e2e8f0; border-color: #475569; }
+body.darkpagetheme .w3p-confirm-cancel-btn:hover { background: #475569; }
+.w3p-confirm-confirm-btn { background: #1f2937; color: #fff; border-color: #1f2937; }
+.w3p-confirm-confirm-btn:hover { background: #111827; border-color: #111827; }
+</style>
+<script>
+window.w3pConfirm = function (opts) {
+  var overlay = document.getElementById('w3p-confirm-overlay');
+  if (!overlay) { if (opts && opts.onConfirm) opts.onConfirm(); return; }
+  var titleEl   = document.getElementById('w3p-confirm-title');
+  var bodyEl    = document.getElementById('w3p-confirm-body');
+  var cancelBtn = document.getElementById('w3p-confirm-cancel-btn');
+  var closeBtn  = document.getElementById('w3p-confirm-cancel');
+  var confirmBtn= document.getElementById('w3p-confirm-confirm-btn');
+  titleEl.textContent = (opts && opts.title) || 'Start over?';
+  bodyEl.textContent  = (opts && opts.body)  || 'This will clear all current progress and return you to step 1.';
+  cancelBtn.textContent = (opts && opts.cancelText) || 'Cancel';
+  confirmBtn.textContent = (opts && opts.confirmText) || 'Start Over';
+  overlay.hidden = false;
+  function cleanup() {
+    overlay.hidden = true;
+    cancelBtn.removeEventListener('click', onCancel);
+    closeBtn.removeEventListener('click', onCancel);
+    confirmBtn.removeEventListener('click', onOk);
+    overlay.removeEventListener('click', onBackdrop);
+    document.removeEventListener('keydown', onKey);
+  }
+  function onCancel() { cleanup(); if (opts && opts.onCancel) opts.onCancel(); }
+  function onOk()     { cleanup(); if (opts && opts.onConfirm) opts.onConfirm(); }
+  function onBackdrop(e) { if (e.target === overlay) onCancel(); }
+  function onKey(e)  { if (e.key === 'Escape') onCancel(); else if (e.key === 'Enter') onOk(); }
+  cancelBtn.addEventListener('click', onCancel);
+  closeBtn.addEventListener('click', onCancel);
+  confirmBtn.addEventListener('click', onOk);
+  overlay.addEventListener('click', onBackdrop);
+  document.addEventListener('keydown', onKey);
+  setTimeout(function () { confirmBtn.focus(); }, 0);
+};
+</script>
+
+<!-- ── Content: replaced dynamically ── -->
+<div id="app">
+  <div class="loading-screen">Loading problem...</div>
+</div>
+
+<script src="/lib/codemirror.js"></script>
+<script src="/lib/codemirror_python.js"></script>
+<script src="/lib/codemirror_clike.js"></script>
+<script src="/lib/codemirror_php.js"></script>
+<script>
+// -------------------------------------------------------
+// Tooltip system (matching exercise style)
+// -------------------------------------------------------
+var _tipEl = document.getElementById('practice-tooltip');
+document.addEventListener('mouseover', function(e) {
+  var el = e.target.closest('[data-tip]');
+  if (!el || ('ontouchstart' in window)) { _tipEl.style.display = 'none'; return; }
+  _tipEl.textContent = el.getAttribute('data-tip');
+  _tipEl.style.display = 'block';
+  var r = el.getBoundingClientRect();
+  var tw = _tipEl.offsetWidth;
+  var left = r.left + (r.width / 2) - (tw / 2);
+  if (left + tw > window.innerWidth - 4) left = window.innerWidth - tw - 4;
+  if (left < 4) left = 4;
+  _tipEl.style.top = (r.bottom + 4) + 'px';
+  _tipEl.style.left = left + 'px';
+});
+document.addEventListener('mouseout', function(e) {
+  var el = e.target.closest('[data-tip]');
+  if (el) _tipEl.style.display = 'none';
+});
+
+// -------------------------------------------------------
+// Configuration
+// -------------------------------------------------------
+var CONTENT_BASE = '/practice';
+var SUBMIT_BASE = 'https://try.w3schools.com/problems';
+
+// -------------------------------------------------------
+// Read problem code from URL parameter
+// -------------------------------------------------------
+var urlParams = new URLSearchParams(window.location.search);
+var problemCode = urlParams.get('problem') || '';
+
+// -------------------------------------------------------
+// Globals
+// -------------------------------------------------------
+var editor = null;
+var defaultCode = '';
+var PROBLEM_ID = 0;
+var currentLang = urlParams.get('lang') || 'python';
+var challengeData = null;
+var testResults = [];   // parsed test case results
+var activeTab = 0;      // active test case tab index
+var FREE_CHALLENGE_COUNT = 3; // challenges available without login; overridden by get_problem.php's freeChallengeCount
+var solutionUnlocked = false; // true once user confirms forfeiting points
+
+var langIcons = {
+  'python': '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 32 32" style="vertical-align:-2px"><defs><linearGradient id="pb" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#387EB8"/><stop offset="100%" stop-color="#366994"/></linearGradient><linearGradient id="py" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFE052"/><stop offset="100%" stop-color="#FFC331"/></linearGradient></defs><path d="M15.885 2.1c-7.1 0-6.651 3.07-6.651 3.07v3.19h6.752v1H6.545S2 8.8 2 16.005s4.013 6.912 4.013 6.912H8.33v-3.361s-.13-4.013 3.9-4.013h6.762s3.772.06 3.772-3.652V5.8s.572-3.712-6.842-3.712zm-3.732 2.137a1.214 1.214 0 1 1-1.183 1.244v-.02a1.214 1.214 0 0 1 1.214-1.214z" fill="url(#pb)"/><path d="M16.085 29.91c7.1 0 6.651-3.08 6.651-3.08v-3.18h-6.751v-1h9.47S30 23.158 30 15.995s-4.013-6.912-4.013-6.912H23.64v3.361s.13 4.013-3.9 4.013h-6.765S9.2 16.4 9.2 20.112v6.091s-.572 3.712 6.842 3.712zm3.732-2.147a1.214 1.214 0 1 1 1.214-1.214 1.214 1.214 0 0 1-1.214 1.214z" fill="url(#py)"/></svg>',
+  'java': '<i class="fa fa-java" style="font-size:13px;color:#E76F00"></i>',
+  'c': '',
+  'cpp': '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#00599C" viewBox="0 0 24 24" style="vertical-align:-2px"><path d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"/></svg>',
+  'csharp': '<svg stroke="currentColor" fill="currentColor" stroke-width="0" role="img" viewBox="0 0 24 24" color="#239120" height="16" width="16" xmlns="http://www.w3.org/2000/svg" style="color:#239120;vertical-align:-2px"><path d="M1.194 7.543v8.913c0 1.103.588 2.122 1.544 2.674l7.718 4.456a3.086 3.086 0 0 0 3.088 0l7.718-4.456a3.087 3.087 0 0 0 1.544-2.674V7.543a3.084 3.084 0 0 0-1.544-2.673L13.544.414a3.086 3.086 0 0 0-3.088 0L2.738 4.87a3.085 3.085 0 0 0-1.544 2.673Zm5.403 2.914v3.087a.77.77 0 0 0 .772.772.773.773 0 0 0 .772-.772.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546 2.314 2.314 0 1 1-4.631 0v-3.087c0-.615.244-1.203.679-1.637a2.312 2.312 0 0 1 3.274 0c.434.434.678 1.023.678 1.637a.769.769 0 0 1-.226.545.767.767 0 0 1-1.091 0 .77.77 0 0 1-.226-.545.77.77 0 0 0-.772-.772.771.771 0 0 0-.772.772Zm12.35 3.087a.77.77 0 0 1-.772.772h-.772v.772a.773.773 0 0 1-1.544 0v-.772h-1.544v.772a.773.773 0 0 1-1.317.546.775.775 0 0 1-.226-.546v-.772H12a.771.771 0 1 1 0-1.544h.772v-1.543H12a.77.77 0 1 1 0-1.544h.772v-.772a.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546v.772h1.544v-.772a.773.773 0 0 1 1.544 0v.772h.772a.772.772 0 0 1 0 1.544h-.772v1.543h.772a.776.776 0 0 1 .772.772Zm-3.088-2.315h-1.544v1.543h1.544v-1.543Z"></path></svg>',
+  'php': '<i class="fa fa-php" style="font-size:13px;color:#777BB4"></i>',
+  'kotlin': '<i class="fa fa-kotlin" style="font-size:13px;color:#7F52FF"></i>',
+  'swift': '',
+  'rust': '',
+  'r': '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#276DC3" viewBox="0 0 24 24" style="vertical-align:-2px"><path d="M12 2.746c-6.627 0-12 3.599-12 8.037 0 3.897 4.144 7.144 9.64 7.88V16.26c-2.924-.915-4.925-2.755-4.925-4.877 0-3.035 4.084-5.494 9.12-5.494 5.038 0 8.757 1.683 8.757 5.494 0 1.976-.999 3.379-2.662 4.272.09.066.174.128.258.216.169.149.25.363.372.544 2.128-1.45 3.44-3.437 3.44-5.631 0-4.44-5.373-8.038-12-8.038zm-2.111 4.99v13.516l4.093-.002-.002-5.291h1.1c.225 0 .321.066.549.25.272.22.715.982.715.982l2.164 4.063 4.627-.002-2.864-4.826s-.086-.193-.265-.383a2.22 2.22 0 00-.582-.416c-.422-.214-1.149-.434-1.149-.434s3.578-.264 3.578-3.826c0-3.562-3.744-3.63-3.744-3.63zm4.127 2.93l2.478.002s1.149-.062 1.149 1.127c0 1.165-1.149 1.17-1.149 1.17h-2.478zm1.754 6.119c-.494.049-1.012.079-1.54.088v1.807a16.622 16.622 0 002.37-.473l-.471-.891s-.108-.183-.248-.394c-.039-.054-.08-.098-.111-.137z"/></svg>',
+  'javascript': '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#F7DF1E" style="vertical-align:-2px"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.405-.585-.585-.765-.63-.63-1.47-.945-2.83-.915l-.705.09c-.676.165-1.32.525-1.71 1.005-1.14 1.275-.81 3.51.585 4.44 1.38 1.005 3.4 1.22 3.66 2.16.24 1.14-.87 1.5-1.965 1.365-.81-.18-1.26-.63-1.755-1.44l-1.83 1.05c.21.48.45.69.81 1.11 1.74 1.74 6.09 1.65 6.87-1.005.03-.09.24-.72.045-1.695zM12.84 13.02H10.54c0 1.785-.015 3.555-.015 5.34 0 1.14.06 2.19-.075 2.505-.21.585-.75.51-1.005.405-.27-.12-.405-.33-.555-.6-.045-.075-.075-.15-.105-.21l-1.83 1.125c.3.63.735 1.17 1.335 1.515.885.51 2.085.66 3.345.195.81-.3 1.5-.945 1.74-1.905.09-.36.15-.735.15-1.11-.015-1.83 0-3.66 0-5.49l.015-.225z"/></svg>',
+  'typescript': '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#3178C6" style="vertical-align:-2px"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 011.306.34v2.458a3.95 3.95 0 00-.643-.361 5.093 5.093 0 00-.717-.26 5.453 5.453 0 00-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 00-.623.242c-.17.104-.3.229-.393.374a.888.888 0 00-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 01-1.012 1.085 4.38 4.38 0 01-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 01-1.84-.164 5.544 5.544 0 01-1.512-.493v-2.63a5.033 5.033 0 003.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25a1.065 1.065 0 00.373-.38 1.023 1.023 0 00-.074-1.089 2.12 2.12 0 00-.537-.5 5.597 5.597 0 00-.807-.444 27.72 27.72 0 00-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 011.47-.629 7.536 7.536 0 011.77-.201zm-15.113.34h9.25v2.014H9.661V21.75H7.014V12.104H4v-2.014h-.625z"/></svg>'
+};
+function getLangIcon(lang) {
+  return langIcons[lang.toLowerCase()] || '';
+}
+
+if (!problemCode) {
+  document.getElementById('topbar-title').textContent = 'Error';
+  document.getElementById('app').innerHTML =
+    '<div class="error-screen"><strong>No problem specified.</strong><span>Usage: ?problem=RECEIPT01&lang=python</span></div>';
+}
+var problemRequest = problemCode ? { code: problemCode, lang: currentLang, req: requestProblem(problemCode, currentLang) } : null;
+// loadProblem is called from w3sOnLoad callback after session is ready
+
+// -------------------------------------------------------
+// Sidebar
+// -------------------------------------------------------
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sidebar-overlay').classList.add('open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('open');
+}
+function buildSidebar(data) {
+  var list = data.challengeList || [];
+  var langName = (data.compiler && data.compiler.name) ? data.compiler.name : currentLang;
+  document.getElementById('sidebar-lang-title').innerHTML = getLangIcon(currentLang) + ' Practice ' + escHtml(langName);
+  // Completion marks are populated async from My Learning API below
+  var completedSet = {};
+  var accessibleCount = Math.min(list.length, userHasAccess ? list.length : FREE_CHALLENGE_COUNT);
+  document.getElementById('sidebar-subtitle').textContent = '0/' + accessibleCount;
+  var checkSvg = '<span class="sidebar-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>';
+  var html = '';
+  for (var i = 0; i < list.length; i++) {
+    var ch = list[i];
+    var cat = ch.category || '';
+    var isActive = (ch.code === data.code) ? ' active' : '';
+    var isDone = completedSet[ch.code] ? true : false;
+    var doneClass = isDone ? ' completed' : '';
+    var isLocked = (!userHasAccess && i >= FREE_CHALLENGE_COUNT && !ch.weekly);
+    var diff = ch.difficulty || '';
+    var diffClass = 'sidebar-pill-diff-' + diff.toLowerCase();
+    var catPill = '<span class="sidebar-pill sidebar-pill-cat">' + escHtml(cat) + '</span>';
+    var diffPill = diff ? '<span class="sidebar-pill ' + diffClass + '">' + escHtml(diff) + '</span>' : '';
+    var xpPill = '<span class="sidebar-pill sidebar-pill-xp">' + ch.points + ' XP</span>';
+    var lockPill = isLocked ? '<span class="sidebar-pill sidebar-pill-lock"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>' : '';
+    if (isLocked) {
+      html += '<div class="sidebar-item locked" role="button" tabindex="0" onkeydown="_kbdActivate(event)" onclick="showLoginModal()">'
+        + '<span class="sidebar-item-name">' + escHtml(ch.name) + '</span>'
+        + catPill + diffPill + xpPill + lockPill
+        + '</div>';
+    } else {
+      html += '<a class="sidebar-item' + isActive + doneClass + '" href="/practice/practice.php?problem='
+        + encodeURIComponent(ch.code) + '&lang=' + encodeURIComponent(currentLang) + '">'
+        + (isDone ? checkSvg : '')
+        + '<span class="sidebar-item-name">' + escHtml(ch.name) + '</span>'
+        + catPill + diffPill + xpPill
+        + '</a>';
+    }
+  }
+  if (!userHasAccess && list.length > FREE_CHALLENGE_COUNT) {
+    var unlockAllBtn = userFrozen
+      ? '<a class="modal-btn modal-btn-green" href="https://order.w3schools.com/plans" target="_blank" style="display:inline-block;max-width:200px;box-sizing:border-box">Reactivate to unlock all</a>'
+      : '<a class="modal-btn modal-btn-green" href="https://profile.w3schools.com/log-in" target="_blank" style="display:inline-block;max-width:200px;box-sizing:border-box">Sign in to unlock all</a>';
+    html += '<div style="padding:16px;text-align:center">' + unlockAllBtn + '</div>';
+  }
+  document.getElementById('sidebar-list').innerHTML = html;
+
+  // Fetch completion data and progress bar value from API
+  if (userLoggedOn && typeof MyLearning !== 'undefined' && typeof MyLearning.fetchPracticeProgress === 'function') {
+    MyLearning.fetchPracticeProgress({ topic: currentLang }, function(res) {
+      if (res.error.code !== '0' || !res.data) return;
+      if (res.data.completedCodes) {
+        updateSidebarCompletion(res.data.completedCodes, accessibleCount);
+      }
+      // pct: float 0-100, percentage of topic challenges completed
+      if (typeof res.data.pct !== 'undefined') {
+        updatePracticeProgressBar(res.data.pct);
+      }
+    });
+  }
+}
+
+function updateSidebarCompletion(completedCodes, accessibleCount) {
+  var checkSvg = '<span class="sidebar-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>';
+  var completedCount = 0;
+  var items = document.querySelectorAll('.sidebar-item[href]');
+  for (var i = 0; i < items.length; i++) {
+    var href = items[i].getAttribute('href') || '';
+    // Extract problem code from href: /practice/practice.php?problem=CODE&lang=...
+    var codeMatch = href.match(/[?&]problem=([^&]+)/);
+    if (!codeMatch) continue;
+    var code = decodeURIComponent(codeMatch[1]);
+    if (completedCodes[code]) {
+      completedCount++;
+      if (!items[i].classList.contains('completed')) {
+        items[i].classList.add('completed');
+        items[i].insertAdjacentHTML('afterbegin', checkSvg);
+      }
+    }
+  }
+  var subtitleEl = document.getElementById('sidebar-subtitle');
+  if (subtitleEl) subtitleEl.textContent = completedCount + '/' + accessibleCount;
+}
+
+// pct: float 0-100 (percentage of topic challenges completed). Fetches from API if not provided.
+function updatePracticeProgressBar(pct) {
+  var bar = document.getElementById('w3s-practice-progress-bar');
+  if (!bar) return;
+  if (typeof pct !== 'undefined') {
+    bar.style.width = pct + '%';
+    return;
+  }
+  if (typeof MyLearning === 'undefined' || typeof MyLearning.fetchPracticeProgress !== 'function') return;
+  MyLearning.fetchPracticeProgress({ topic: currentLang }, function(res) {
+    if (res.error.code !== '0' || !res.data || typeof res.data.pct === 'undefined') return;
+    bar.style.width = res.data.pct + '%';
+  });
+}
+
+// On page load: push any legacy localStorage submissions to the API, then clear them.
+// localStorage key format: w3p_submissions_{problemCode}_{topic}
+// Each entry's fields are 1:1 compatible with onPracticeAttempt's expected format.
+function migrateLocalStorageToAPI() {
+  if (!userLoggedOn) return;
+  if (typeof MyLearning === 'undefined' || typeof MyLearning.bulkSubmitPracticeAttempts !== 'function') return;
+
+  var attempts = [];
+  var keysToRemove = [];
+
+  for (var i = 0; i < localStorage.length; i++) {
+    var key = localStorage.key(i);
+    if (!key || key.indexOf('w3p_submissions_') !== 0) continue;
+    // Parse: w3p_submissions_{problemCode}_{topic} — split on last underscore
+    var remainder = key.slice('w3p_submissions_'.length); // e.g. "STRINGS01_python"
+    var lastUnderscore = remainder.lastIndexOf('_');
+    if (lastUnderscore === -1) continue;
+    var migrProblemCode = remainder.slice(0, lastUnderscore);
+    var migrTopic = remainder.slice(lastUnderscore + 1);
+    if (!migrProblemCode || !migrTopic) continue;
+
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) continue;
+      var subs = JSON.parse(raw);
+      if (!Array.isArray(subs) || !subs.length) continue;
+      for (var j = 0; j < subs.length; j++) {
+        var sub = subs[j];
+        attempts.push({
+          // Original localStorage fields (kept 1:1):
+          code: sub.code || '',
+          score: sub.score || 0,
+          passed: sub.passed || 0,
+          total: sub.total || 0,
+          time: sub.time || '',                     // ISO timestamp from original save
+          tests: sub.tests || [],
+          status: sub.status || '',
+          yourOutputTest1: sub.yourOutputTest1 || '',
+          expectedOutputTest1: sub.expectedOutputTest1 || '',
+          // New fields (may be missing in legacy entries — backend handles gracefully):
+          problemId: migrProblemCode,
+          topic: migrTopic,
+          solutionViewed: sub.solutionViewed || false
+        });
+      }
+      keysToRemove.push(key);
+    } catch(e) {}
+  }
+
+  if (!attempts.length) return;
+
+  MyLearning.bulkSubmitPracticeAttempts(attempts, function(res) {
+    if (res.error.code !== '0') return;
+    // Clear migrated keys only after confirmed success
+    for (var k = 0; k < keysToRemove.length; k++) {
+      try { localStorage.removeItem(keysToRemove[k]); } catch(e) {}
+    }
+  });
+}
+
+function updateSidebarCheck(code) {
+  var checkSvg = '<span class="sidebar-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>';
+  var items = document.querySelectorAll('.sidebar-item');
+  for (var i = 0; i < items.length; i++) {
+    var href = items[i].getAttribute('href') || '';
+    if (href.indexOf('problem=' + encodeURIComponent(code)) !== -1 && !items[i].classList.contains('completed')) {
+      items[i].classList.add('completed');
+      items[i].insertAdjacentHTML('afterbegin', checkSvg);
+      // Update completed count
+      var subtitleEl = document.getElementById('sidebar-subtitle');
+      if (subtitleEl) {
+        var parts = subtitleEl.textContent.split('/');
+        if (parts.length === 2) {
+          subtitleEl.textContent = (parseInt(parts[0]) + 1) + '/' + parts[1];
+        }
+      }
+      break;
+    }
+  }
+}
+
+// -------------------------------------------------------
+// Close button (X) - go back to language page or close window
+// -------------------------------------------------------
+function closePractice() {
+  // Try to close window (works if opened via window.open)
+  if (window.opener) {
+    window.close();
+  } else {
+    // Go back to the language practice page
+    window.location.href = '/practice/practice_' + currentLang + '.php';
+  }
+}
+
+// -------------------------------------------------------
+// Load problem data from the API server
+// -------------------------------------------------------
+function requestProblem(code, lang) {
+  var fetchUrl = CONTENT_BASE + '/get_problem.php?problem=' + encodeURIComponent(code) + '&lang=' + encodeURIComponent(lang);
+  var wp = urlParams.get('weekly_preview');
+  if (wp) fetchUrl += '&weekly_preview=' + encodeURIComponent(wp);
+  var early = window.w3sEarlyProblem;
+  window.w3sEarlyProblem = null;
+  if (early && early.url === fetchUrl) return early.req;
+  var req = fetch(fetchUrl).then(function(res) {
+    if (!res.ok) throw new Error('Problem not found');
+    return res.json();
+  });
+  req.catch(function() {});
+  return req;
+}
+function loadProblem(code, lang) {
+  lang = lang || currentLang;
+  var pre = problemRequest;
+  problemRequest = null;
+  var req = (pre && pre.code === code && pre.lang === lang) ? pre.req : requestProblem(code, lang);
+  req
+    .then(function(data) {
+      challengeData = data;
+      currentLang = data.lang;
+      if (typeof data.freeChallengeCount === 'number' && data.freeChallengeCount >= 0) {
+        FREE_CHALLENGE_COUNT = data.freeChallengeCount;
+      }
+      renderProblem(data);
+      buildSidebar(data);
+
+      // Initialize auth bar for top sign-in prompt if not logged in
+      if (!userLoggedOn && typeof AuthBar !== 'undefined' && document.getElementById('auth-bar-top-prompt')) {
+        AuthBar.render('auth-bar-top-prompt', {
+          progress: 0,
+          returnUrl: window.location.href
+        });
+      }
+
+      // If locked, blur problem text and disable editor
+      if (!userHasAccess && data.challengeList) {
+        var idx = -1;
+        for (var i = 0; i < data.challengeList.length; i++) {
+          if (data.challengeList[i].code === data.code) { idx = i; break; }
+        }
+        if (idx >= FREE_CHALLENGE_COUNT && !(data.challengeList[idx] && data.challengeList[idx].weekly)) {
+          // Blur the problem body and add sign-in overlay
+          var problemPanel = document.getElementById('panel-problem');
+          if (problemPanel) {
+            problemPanel.style.position = 'relative';
+            problemPanel.style.filter = 'blur(5px)';
+            problemPanel.style.userSelect = 'none';
+            problemPanel.style.pointerEvents = 'none';
+            var overlay = document.createElement('div');
+            overlay.className = 'locked-overlay';
+            overlay.innerHTML = userFrozen
+              ? '<span class="lock-icon" style="width:48px;height:48px;margin-bottom:16px"></span>'
+                + '<strong style="font-size:18px">Reactivate to unlock this problem</strong>'
+                + '<span style="margin:10px 0 18px;color:#aaa;font-size:14px">Your trial has ended. Reactivate your plan to access all practice problems.</span>'
+                + '<a class="modal-btn modal-btn-green" href="https://order.w3schools.com/plans" target="_blank" style="display:inline-block;max-width:220px;box-sizing:border-box">Reactivate</a>'
+              : '<span class="lock-icon" style="width:48px;height:48px;margin-bottom:16px"></span>'
+                + '<strong style="font-size:18px">Sign in to unlock this problem</strong>'
+                + '<span style="margin:10px 0 18px;color:#aaa;font-size:14px">Create an account to access all practice problems.</span>'
+                + '<a class="modal-btn modal-btn-green" href="https://profile.w3schools.com/log-in" style="display:inline-block;max-width:220px;box-sizing:border-box">Sign In</a>';
+            problemPanel.parentNode.appendChild(overlay);
+          }
+          // Disable the right panel (editor)
+          var rightPanel = document.querySelector('.right-panel');
+          if (rightPanel) {
+            rightPanel.style.position = 'relative';
+            var editorOverlay = document.createElement('div');
+            editorOverlay.className = 'locked-overlay';
+            editorOverlay.style.background = 'rgba(30,30,30,0.85)';
+            editorOverlay.innerHTML =
+              '<span class="lock-icon lock-icon-white" style="width:36px;height:36px"></span>';
+            rightPanel.appendChild(editorOverlay);
+          }
+          // Disable submit button
+          var btnRun = document.getElementById('btn-run');
+          if (btnRun) btnRun.disabled = true;
+        }
+      }
+    })
+    .catch(function(err) {
+      document.getElementById('topbar-title').textContent = 'Error';
+      document.getElementById('app').innerHTML =
+        '<div class="error-screen"><strong>' + err.message + '</strong>'
+        + '<span>Could not load problem: ' + code + '</span></div>';
+    });
+}
+
+// -------------------------------------------------------
+// Render the full page from problem data
+// -------------------------------------------------------
+function renderProblem(data) {
+  PROBLEM_ID = data.id;
+  defaultCode = data.starterCode || '# Write your code here\n';
+
+  var langName = (data.compiler && data.compiler.name) ? data.compiler.name : currentLang;
+  var categoryLabel = data.category ? data.category.charAt(0).toUpperCase() + data.category.slice(1) : '';
+  var docTitle = 'Practice ' + langName + (categoryLabel ? ' ' + categoryLabel : '') + ' - ' + data.name;
+  document.title = docTitle;
+  var langIcon = getLangIcon(currentLang);
+  document.getElementById('topbar-title').innerHTML = (langIcon ? langIcon + ' ' : '') + 'Practice: ' + escHtml(data.name);
+
+  // Build hints HTML - use caret dropdown
+  var hintsHtml = '';
+  if (data.hints && data.hints.length > 0) {
+    hintsHtml = '<button class="hint-toggle" onclick="toggleHint()">'
+      + '<span class="hint-caret" id="hint-caret">&#9654;</span> Hints'
+      + '</button>'
+      + '<div class="hint-box" id="hint-box">';
+    for (var h = 0; h < data.hints.length; h++) {
+      hintsHtml += '<div style="margin-bottom:6px">' + data.hints[h] + '</div>';
+    }
+    hintsHtml += '<br>Read the tutorial: <a href="' + escHtml(data.tutorialUrl) + '" target="_blank" data-tip="Open tutorial in new tab">' + escHtml(data.tutorialTitle) + '</a>';
+    hintsHtml += '</div>';
+  }
+
+  // Build tutorial link
+  var tutorialHtml = '<br>';
+  //if (data.tutorialUrl) {
+  //  var tutLabel = data.tutorialTitle ? 'Read the tutorial: ' + escHtml(data.tutorialTitle) : 'Read the tutorial';
+  //  tutorialHtml = '<br><a class="ws-btn" href="' + escHtml(data.tutorialUrl) + '" target="_blank" data-tip="Open tutorial in new tab">' + tutLabel + '</a>';
+  //}
+
+  // Build example block
+  var exampleHtml = '';
+  if (data.example) {
+    exampleHtml = '<div class="example-block">'
+      + '<h2>Expected Output</h2>';
+    if (data.example.output) {
+      exampleHtml += '<div class="example-io">' + escHtml(data.example.output) + '</div>';
+    }
+    if (data.example.explanation) {
+      exampleHtml += '<p style="margin-top:12px"><strong>Reason:</strong> ' + data.example.explanation + '</p>';
+    }
+    exampleHtml += '</div>';
+  }
+
+  var editorBadgesHtml = '';
+
+  var fileName = (data.compiler && data.compiler.file) ? data.compiler.file : 'main.py';
+
+  // Use intro field for the description line, instructions for the detailed steps
+  var introLine = data.intro ? '<p>' + escHtml(data.intro) + '</p>' : '';
+  var restInstructions = (data.instructions || '').replace(/<ol>/gi, '<ul>').replace(/<\/ol>/gi, '</ul>');
+
+  // Render full layout
+  document.getElementById('app').innerHTML =
+    '<div class="main">'
+    + '<div class="left-panel">'
+    +   '<div class="tab-bar">'
+    +     '<div class="tab active" role="button" tabindex="0" onkeydown="_kbdActivate(event)" onclick="showTab(\'problem\')" data-tip="Problem Description and Instructions">Problem</div>'
+    +     '<div class="tab" role="button" tabindex="0" onkeydown="_kbdActivate(event)" onclick="showTab(\'solution\')" data-tip="Show Solution to Problem">'
+    + (userHasAccess ? 'Solution' : '<span style="opacity:.4">Solution</span> <span class="lock-icon" style="width:16px;height:16px;vertical-align:-2px;opacity:.6"></span>') + '</div>'
+    + '<div class="tab tab-submissions" role="button" tabindex="0" onkeydown="_kbdActivate(event)" onclick="showTab(\'submissions\')" data-tip="Your submissions">'
+    + (userHasAccess ? 'Submissions' : '<span style="opacity:.4">Submissions</span> <span class="lock-icon" style="width:16px;height:16px;vertical-align:-2px;opacity:.6"></span>') + '</div>'
+    +     '<div style="flex:1"></div>'
+    +     editorBadgesHtml
+    +   '</div>'
+    +   '<div class="problem-body" id="panel-problem">'
+    +     '<h1>' + escHtml(data.name) + '</h1>'
+    +     introLine
+    +     '<hr style="border:0;border-top:1px solid #eee;margin:20px 0">'
+    +     '<h2>Instructions</h2>'
+    +     restInstructions
+    +     '<div class="input-section">'
+    +       '<div class="input-label">Input used in test:'
+    +       ' <button type="button" class="input-help-btn" onclick="event.stopPropagation();showInputHelpModal()" data-tip="How input works" aria-label="How input works">?</button>'
+    +       '</div>'
+    +       '<textarea class="input-textarea" id="custom-input" rows="' + Math.max(1, (data.defaultInput || '').split('\n').length) + '" readonly>' + escHtml(data.defaultInput || '') + '</textarea>'
+    +       '<div class="input-label">Important:</div>'
+    +       '<small>To solve the problem your code has to return a correct result for other values as well.</small>'
+    +       ' <button type="button" class="input-help-btn" onclick="event.stopPropagation();showImportantHelpModal()" data-tip="How can it do that?" aria-label="How can it do that?">?</button>'    
+    +     '</div>'
+    +     exampleHtml
+    +     hintsHtml
+    +     tutorialHtml
+    +     (userLoggedOn ? '' : '<div style="border:1px solid #ecf1ef;border-radius:8px;padding:8px 12px;margin:8px 0 0;width:100%" id="auth-bar-top-prompt" ></div>')
+    +   '</div>'
+    +   '<div class="problem-body" id="panel-solution" style="display:none">'
+    +     '<h1>Solution</h1>'
+    +     '<p style="color:#888;font-size:14px;margin-bottom:14px">This is just one way to solve the problem.</p>'
+    +     '<p style="color:#888;font-size:14px;margin-bottom:14px">There are many different approaches that work equally well.</p>'
+    +     (data.solution
+          ? '<textarea id="solution-editor">' + escHtml(data.solution) + '</textarea>'
+          : '<p style="color:#888">Solution not available yet for this problem.</p>')
+    +   '</div>'
+    +   '<div class="problem-body" id="panel-submissions" style="display:none">'
+    +     '<h1>Submissions</h1>'
+    +     '<div id="submissions-list"></div>'
+    +   '</div>'
+    +   '<div class="completion-slideup" id="completion-slideup"></div>'
+    +   '<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)"><div class="modal-box" id="modal-box" role="dialog" aria-modal="true" tabindex="-1"></div></div>'
+    + '</div>'
+    + '<div class="right-panel">'
+    +   '<div class="editor-tab-bar">'
+    +     '<div class="editor-tab">' + (langIcon ? langIcon + ' ' : '') + escHtml(fileName) + '</div>'
+    +     (data.code && data.code.indexOf('WEEKLY') !== 0 ? '<div class="editor-code-badge">' + escHtml(data.code) + '</div>' : '')
+    +     '<div class="editor-actions">'
+    +       '<button class="btn-icon" onclick="resetCode()" data-tip="Reset to starter code"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> <span class="btn-label">Reset</span></button>'
+    +       '<button class="btn-run" id="btn-run" onclick="submitCode()">' 
+    +         '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Submit Answer'
+    +       '</button>'
+    +     '</div>'
+    +   '</div>'
+    +   '<div class="editor-wrapper"><textarea id="code-editor"></textarea></div>'
+    +   '<div class="testcase-panel" id="testcase-panel">'
+    +     '<div class="testcase-header" role="button" tabindex="0" onkeydown="_kbdActivate(event)" aria-label="Toggle test cases" onclick="toggleTestcases()">'
+    +       '<span>Test Cases <button type="button" class="input-help-btn" onclick="event.stopPropagation();showJudgeInfoModal()" data-tip="About test cases" aria-label="About test cases" style="font-size:11px;width:16px;height:16px;vertical-align:middle;margin-left:4px">?</button></span>'
+    +       '<span class="testcase-toggle" id="testcase-toggle">&#9650;</span>'
+    +     '</div>'
+    +     '<div class="testcase-tabs" id="testcase-tabs" style="display:none"></div>'
+    +     '<div class="testcase-content" id="result-content">'
+    +       '<div class="placeholder">Run your code to see test case results.</div>'
+    +     '</div>'
+    +   '</div>'
+    + '</div>'
+    + '</div>';
+
+  // Initialize CodeMirror
+  var cmMode = (data.compiler && data.compiler.mode) ? data.compiler.mode : 'python';
+  editor = CodeMirror.fromTextArea(document.getElementById('code-editor'), {
+    mode: cmMode,
+    lineNumbers: true,
+    indentUnit: 2,
+    tabSize: 2,
+    indentWithTabs: false,
+    matchBrackets: true,
+    autofocus: true,
+    styleActiveLine: true
+  });
+  editor.setValue(defaultCode);
+  // Focus the editor and put the cursor at the end of the first non-empty line.
+  setTimeout(function () {
+    try {
+      editor.refresh();
+      var n = editor.lineCount();
+      var line = 0;
+      for (var i = 0; i < n; i++) {
+        if (editor.getLine(i).trim()) { line = i; break; }
+      }
+      editor.setCursor({ line: line, ch: editor.getLine(line).length });
+      editor.focus();
+    } catch (_) {}
+  }, 100);
+
+  // Auto-expand custom input textarea to fit content
+  var ciEl = document.getElementById('custom-input');
+  if (ciEl) autoExpandTextarea(ciEl);
+}
+
+function switchLanguage(lang) {
+  currentLang = lang;
+  loadProblem(problemCode, lang);
+}
+
+// -------------------------------------------------------
+// Helpers
+// -------------------------------------------------------
+function escHtml(str) {
+  var div = document.createElement('div');
+  div.appendChild(document.createTextNode(str));
+  return div.innerHTML;
+}
+
+var solutionEditor = null;
+function showTab(tab) {
+  if (tab === 'solution') {
+    // Gate: anonymous users must sign in, frozen users must reactivate
+    if (!userHasAccess) {
+      showLoginModal();
+      return;
+    }
+    // Gate: logged-in users must confirm forfeiting points
+    if (!solutionUnlocked) {
+      showSolutionConfirmModal();
+      return;
+    }
+  }
+  if (tab === 'submissions' && !userHasAccess) {
+    showSubmissionsLoginModal();
+    return;
+  }
+  var tabs = document.querySelectorAll('.tab-bar .tab');
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+  var problemPanel = document.getElementById('panel-problem');
+  var solutionPanel = document.getElementById('panel-solution');
+  var submissionsPanel = document.getElementById('panel-submissions');
+  // Hide all panels
+  if (problemPanel) problemPanel.style.display = 'none';
+  if (solutionPanel) solutionPanel.style.display = 'none';
+  if (submissionsPanel) submissionsPanel.style.display = 'none';
+
+  if (tab === 'solution') {
+    tabs[1].classList.add('active');
+    if (solutionPanel) solutionPanel.style.display = 'block';
+    // Lazy-init read-only CodeMirror for solution
+    if (!solutionEditor) {
+      var solTa = document.getElementById('solution-editor');
+      if (solTa) {
+        var cmMode = (challengeData && challengeData.compiler && challengeData.compiler.mode) ? challengeData.compiler.mode : 'python';
+        solutionEditor = CodeMirror.fromTextArea(solTa, {
+          mode: cmMode,
+          lineNumbers: true,
+          readOnly: true,
+          tabSize: 2,
+          indentUnit: 2
+        });
+      }
+    } else {
+      solutionEditor.refresh();
+    }
+  } else if (tab === 'submissions') {
+    tabs[2].classList.add('active');
+    if (submissionsPanel) submissionsPanel.style.display = 'block';
+    renderSubmissionsList();
+  } else {
+    tabs[0].classList.add('active');
+    if (problemPanel) problemPanel.style.display = 'block';
+  }
+}
+
+function autoExpandTextarea(el) {
+  el.style.height = 'auto';
+  el.style.height = el.scrollHeight + 'px';
+}
+// Auto-expand custom input on load and on input
+document.addEventListener('input', function(e) {
+  if (e.target && e.target.id === 'custom-input') {
+    autoExpandTextarea(e.target);
+  }
+});
+
+function toggleInputHelp(e) {
+  e.stopPropagation();
+  var tip = document.getElementById('input-help-tip');
+  if (tip) tip.classList.toggle('open');
+}
+// Close tooltip when clicking elsewhere
+document.addEventListener('click', function() {
+  var tip = document.getElementById('input-help-tip');
+  if (tip) tip.classList.remove('open');
+});
+
+function toggleHint() {
+  var box = document.getElementById('hint-box');
+  var caret = document.getElementById('hint-caret');
+  if (box) {
+    box.classList.toggle('open');
+    if (caret) caret.classList.toggle('open');
+  }
+}
+
+function toggleTestcases() {
+  var panel = document.getElementById('testcase-panel');
+  var toggle = document.getElementById('testcase-toggle');
+  if (panel.style.minHeight === '0px') {
+    panel.style.minHeight = '120px';
+    panel.style.maxHeight = '45%';
+    toggle.innerHTML = '&#9650;';
+  } else {
+    panel.style.minHeight = '0px';
+    panel.style.maxHeight = '32px';
+    toggle.innerHTML = '&#9660;';
+  }
+}
+
+function encodeForPost(str) {
+  str = str.replace(/\+/g, 'w3plussign');
+  str = str.replace(/=/g, 'w3equalsign');
+  str = str.replace(/script/gi, 'w3scrw3ipttag');
+  return str;
+}
+
+// -------------------------------------------------------
+// Modal system
+// -------------------------------------------------------
+function openModal(html) {
+  var overlay = document.getElementById('modal-overlay');
+  overlay.classList.remove('center-modal');
+  document.getElementById('modal-box').innerHTML = html;
+  overlay.classList.add('open');
+  _activateModalA11y();
+}
+function openModalCenter(html) {
+  var overlay = document.getElementById('modal-overlay');
+  overlay.classList.add('center-modal');
+  document.getElementById('modal-box').innerHTML = html;
+  overlay.classList.add('open');
+  _activateModalA11y();
+}
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modal-overlay') && !e.target.classList.contains('modal-close')) return;
+  closeModalDirect();
+}
+function closeModalDirect() {
+  var overlay = document.getElementById('modal-overlay');
+  if (!overlay.classList.contains('open')) return;
+  overlay.classList.remove('open');
+  overlay.classList.remove('center-modal');
+  _deactivateModalA11y();
+}
+
+// Modal accessibility: dialog semantics, focus trap, Esc-to-close, focus restore.
+// All modals route through openModal/openModalCenter, so wiring it here covers every one.
+var _modalOpener = null;
+var _modalKeyHandler = null;
+function _activateModalA11y() {
+  var box = document.getElementById('modal-box');
+  _modalOpener = document.activeElement;
+  var heading = box.querySelector('h2, h3, h4');
+  if (heading) {
+    if (!heading.id) heading.id = 'modal-heading';
+    box.setAttribute('aria-labelledby', heading.id);
+    box.removeAttribute('aria-label');
+  } else {
+    box.removeAttribute('aria-labelledby');
+    box.setAttribute('aria-label', 'Dialog');
+  }
+  var firstFocusable = box.querySelector('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])');
+  (firstFocusable || box).focus();
+  _modalKeyHandler = _onModalKeydown;
+  document.addEventListener('keydown', _modalKeyHandler);
+}
+function _deactivateModalA11y() {
+  if (_modalKeyHandler) {
+    document.removeEventListener('keydown', _modalKeyHandler);
+    _modalKeyHandler = null;
+  }
+  if (_modalOpener && typeof _modalOpener.focus === 'function') _modalOpener.focus();
+  _modalOpener = null;
+}
+function _onModalKeydown(e) {
+  if (e.key === 'Escape' || e.keyCode === 27) { closeModalDirect(); return; }
+  if (e.key !== 'Tab' && e.keyCode !== 9) return;
+  var box = document.getElementById('modal-box');
+  var nodes = box.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+  if (!nodes.length) { e.preventDefault(); box.focus(); return; }
+  var first = nodes[0], last = nodes[nodes.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+// Make role="button" divs/spans keyboard-operable (Enter/Space triggers their click).
+function _kbdActivate(e) {
+  if (e.key === 'Enter' || e.key === ' ' || e.keyCode === 13 || e.keyCode === 32) {
+    e.preventDefault();
+    e.currentTarget.click();
+  }
+}
+
+function showInputHelpModal() {
+  var langName = (challengeData && challengeData.compiler && challengeData.compiler.name) ? challengeData.compiler.name : currentLang;
+  var langKey = currentLang.toLowerCase();
+  var inputInfo = {
+    'python': {func: 'input()', desc: 'reads one line from stdin as a string'},
+    'java': {func: 'Scanner(System.in).nextLine()', desc: 'reads one line from stdin'},
+    'c': {func: 'scanf() / fgets()', desc: 'reads formatted input or a line from stdin'},
+    'cpp': {func: 'cin >> / getline(cin, s)', desc: 'reads a value or full line from stdin'},
+    'c++': {func: 'cin >> / getline(cin, s)', desc: 'reads a value or full line from stdin'},
+    'csharp': {func: 'Console.ReadLine()', desc: 'reads one line from stdin'},
+    'c#': {func: 'Console.ReadLine()', desc: 'reads one line from stdin'},
+    'php': {func: 'fgets(STDIN)', desc: 'reads one line from stdin'},
+    'kotlin': {func: 'readLine()', desc: 'reads one line from stdin'},
+    'swift': {func: 'readLine()', desc: 'reads one line from stdin'},
+    'r': {func: 'readLines("stdin")', desc: 'reads lines from stdin'},
+    'rust': {func: 'std::io::stdin().read_line()', desc: 'reads one line from stdin into a buffer'}
+  };
+  var info = inputInfo[langKey] || {func: 'stdin', desc: 'reads from standard input'};
+  var codeStyle = 'background:#f1f1f4;padding:2px 6px;border-radius:3px;font-size:13px';
+  openModal(
+    '<button type="button" class="modal-close" aria-label="Close dialog" onclick="closeModalDirect()"><span aria-hidden="true">&times;</span></button>'
+    + '<h3 style="margin-top:0">About Input</h3>'
+    + '<p style="text-align:left;font-size:14px">The code receives input via <b>standard input (stdin)</b>.</p>'
+    + '<p style="text-align:left;font-size:14px">The input shown is used to evaluate the code.</p>'
+    + '<h4 style="margin:12px 0 6px;text-align:left">Reading input in ' + escHtml(langName) + '</h4>'
+    + '<p style="text-align:left;font-size:14px">Example: <code style="' + codeStyle + '">' + escHtml(info.func) + '</code> - ' + escHtml(info.desc) + '</p>'
+  );
+}
+
+function showImportantHelpModal() {
+  openModal(
+    '<button type="button" class="modal-close" aria-label="Close dialog" onclick="closeModalDirect()"><span aria-hidden="true">&times;</span></button>'
+    + '<h3 style="margin-top:0">How does it work?</h3>'
+    + '<p style="text-align:left;font-size:14px">When you submit your answer, the system will execute your code several times.</p>'
+    + '<p style="text-align:left;font-size:14px">Each time with different input value(s).</p>'
+    + '<p style="text-align:left;font-size:14px">This will ensure that your code is not built for a limited set of values only.</p>'
+  );
+}
+
+function showJudgeInfoModal() {
+  openModalCenter(
+    '<button type="button" class="modal-close" aria-label="Close dialog" onclick="closeModalDirect()"><span aria-hidden="true">&times;</span></button>'
+    + '<h3 style="margin-top:0">About Test Cases</h3>'
+    + '<p style="text-align:left;font-size:14px">When you submit, the code is run with different inputs.</p>'
+    + '<p style="text-align:left;font-size:14px">The result is checked to see if it matches the expected outputs.</p>'
+    + '<p style="text-align:left;font-size:14px">The code must pass all evaluations to be marked correct.</p>'
+  );
+}
+
+function _buildModalSocialIcons(returnUrl) {
+  var authUrl = 'https://auth.w3spaces.com';
+  var baseUrl = 'https://profile.w3schools.com';
+  var clientId = 'd1grqml0emh7votkb0gtrrn0';
+  var redirectUri = encodeURIComponent(baseUrl + '/social-login');
+  var finalReturn = encodeURIComponent(returnUrl);
+  function makeState() { var s='',c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'; for(var i=0;i<16;i++) s+=c.charAt(Math.floor(Math.random()*c.length)); return s; }
+  function oauthUrl(provider) {
+    return authUrl + '/oauth2/authorize?redirect_uri=' + redirectUri + '&response_type=code&client_id=' + clientId + '&identity_provider=' + provider + '&scope=openid%20aws.cognito.signin.user.admin&state=' + makeState() + '&final_return=' + finalReturn;
+  }
+  var gUrl = oauthUrl('Google');
+  var fbUrl = oauthUrl('Facebook');
+  var ghUrl = oauthUrl('Github');
+  var iconStyle = 'display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid;text-decoration:none;transition:transform 0.2s;';
+  var html = '<div style="margin-top:16px;padding-top:12px;border-top:1px solid #eee;display:flex;align-items:center;justify-content:center;gap:10px;">';
+  html += '<a href="' + gUrl + '" onclick="event.preventDefault();window.open(this.href,\'w3s_login\',\'width=450,height=500\');" style="' + iconStyle + 'background:#fff;border-color:#ddd;" title="Sign in with Google">';
+  html += '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>';
+  html += '</a>';
+  html += '<a href="' + fbUrl + '" onclick="event.preventDefault();window.open(this.href,\'w3s_login\',\'width=450,height=500\');" style="' + iconStyle + 'background:#1877F2;border-color:#1877F2;" title="Sign in with Facebook">';
+  html += '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="#fff" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>';
+  html += '</a>';
+  html += '<a href="' + ghUrl + '" onclick="event.preventDefault();window.open(this.href,\'w3s_login\',\'width=450,height=500\');" style="' + iconStyle + 'background:#24292e;border-color:#24292e;" title="Sign in with GitHub">';
+  html += '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="#fff" d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>';
+  html += '</a>';
+  html += '</div>';
+  return html;
+}
+
+function showLoginModal() {
+  if (userFrozen) {
+    showReactivateModal();
+    return;
+  }
+  var returnUrl = window.location.href;
+  var loginOnclick = 'event.preventDefault(); closeModalDirect(); openLoginPopup(\'' + returnUrl + '\');';
+  var signupOnclick = 'event.preventDefault(); closeModalDirect(); openSignupPopup(\'' + returnUrl + '\');';
+  var socialHtml = _buildModalSocialIcons(returnUrl);
+  openModal(
+    '<button type="button" class="modal-close" aria-label="Close dialog" onclick="closeModalDirect()"><span aria-hidden="true">&times;</span></button>'
+    + '<div class="lock-icon lock-icon-lg" style="margin:0 auto 12px"></div>'
+    + '<h3>Sign in required</h3>'
+    + '<p>Sign in to your W3Schools account to unlock all problems, earn XP, and track your progress.</p>'
+    + '<a class="modal-btn modal-btn-green" href="https://profile.w3schools.com/log-in?redirect_url=' + encodeURIComponent(returnUrl) + '" onclick="' + loginOnclick + '">Sign in</a> '
+    + '<a class="modal-btn modal-btn-outline" href="https://profile.w3schools.com/sign-up?redirect_url=' + encodeURIComponent(returnUrl) + '" onclick="' + signupOnclick + '">Create account</a>'
+    + socialHtml
+  );
+}
+
+function showReactivateModal() {
+  openModal(
+    '<button type="button" class="modal-close" aria-label="Close dialog" onclick="closeModalDirect()"><span aria-hidden="true">&times;</span></button>'
+    + '<div class="lock-icon lock-icon-lg" style="margin:0 auto 12px"></div>'
+    + '<h3>Reactivate your plan</h3>'
+    + '<p>Your trial has ended. Reactivate your plan to unlock all problems, earn XP, and track your progress.</p>'
+    + '<a class="modal-btn modal-btn-green" href="https://order.w3schools.com/plans" target="_blank">Reactivate</a>'
+  );
+}
+
+function showSubmissionsLoginModal() {
+  if (userFrozen) {
+    showReactivateModal();
+    return;
+  }
+  var returnUrl = window.location.href;
+  var loginOnclick = 'event.preventDefault(); closeModalDirect(); openLoginPopup(\'' + returnUrl + '\');';
+  var signupOnclick = 'event.preventDefault(); closeModalDirect(); openSignupPopup(\'' + returnUrl + '\');';
+  var socialHtml = _buildModalSocialIcons(returnUrl);
+  openModal(
+    '<button type="button" class="modal-close" aria-label="Close dialog" onclick="closeModalDirect()"><span aria-hidden="true">&times;</span></button>'
+    + '<div class="lock-icon lock-icon-lg" style="margin:0 auto 12px"></div>'
+    + '<h3>Sign in to view submissions</h3>'
+    + '<p>Sign in to your W3Schools account to save and view your submissions across sessions.</p>'
+    + '<a class="modal-btn modal-btn-green" href="https://profile.w3schools.com/log-in?redirect_url=' + encodeURIComponent(returnUrl) + '" onclick="' + loginOnclick + '">Sign in</a> '
+    + '<a class="modal-btn modal-btn-outline" href="https://profile.w3schools.com/sign-up?redirect_url=' + encodeURIComponent(returnUrl) + '" onclick="' + signupOnclick + '">Create account</a>'
+    + socialHtml
+  );
+}
+
+// Open login in new tab
+function openLoginPopup(returnUrl) {
+  var url = 'https://profile.w3schools.com/log-in?redirect_url=' + encodeURIComponent(returnUrl);
+  window.open(url, '_blank');
+}
+
+// Open signup in new tab
+function openSignupPopup(returnUrl) {
+  var url = 'https://profile.w3schools.com/sign-up?redirect_url=' + encodeURIComponent(returnUrl);
+  window.open(url, '_blank');
+}
+
+function showSolutionConfirmModal() {
+  openModal(
+    '<button type="button" class="modal-close" aria-label="Close dialog" onclick="closeModalDirect()"><span aria-hidden="true">&times;</span></button>'
+    + '<div style="margin:0 auto 12px;width:48px;height:48px"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#e06c75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>'
+    + '<h3>View Solution?</h3>'
+    + '<p>Are you sure you want to view the solution? If you do, <strong>you will not receive XP</strong> for this problem.</p>'
+    + '<button class="modal-btn modal-btn-green" onclick="unlockSolution()">Yes, show solution</button> '
+    + '<button class="modal-btn modal-btn-gray" onclick="closeModalDirect()">Cancel</button>'
+  );
+}
+
+function unlockSolution() {
+  solutionUnlocked = true;
+  closeModalDirect();
+  // Remove the lock icon from the Solution tab
+  var tabs = document.querySelectorAll('.tab-bar .tab');
+  if (tabs[1]) tabs[1].innerHTML = 'Solution';
+  showTab('solution');
+}
+
+function getNextChallenge() {
+  if (!challengeData || !challengeData.challengeList) return null;
+  var list = challengeData.challengeList;
+  var accessibleCount = Math.min(list.length, userHasAccess ? list.length : FREE_CHALLENGE_COUNT);
+  // Find current index and difficulty
+  var curIdx = -1;
+  var curDifficulty = '';
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].code === challengeData.code) { 
+      curIdx = i; 
+      curDifficulty = challengeData.difficulty || '';
+      break; 
+    }
+  }
+  // Build set of completed challenges
+  var completedSet = {};
+  for (var ci = 0; ci < accessibleCount; ci++) {
+    try {
+      var sKey = 'w3p_submissions_' + list[ci].code + '_' + currentLang;
+      var sRaw = localStorage.getItem(sKey);
+      if (sRaw) {
+        var sArr = JSON.parse(sRaw);
+        for (var sj = 0; sj < sArr.length; sj++) {
+          if (sArr[sj].score >= 100) { completedSet[list[ci].code] = true; break; }
+        }
+      }
+    } catch(e) {}
+  }
+  
+  // Helper to find first unsolved in a difficulty bracket
+  var findUnsolvedInDifficulty = function(difficulty) {
+    for (var i = 0; i < accessibleCount; i++) {
+      if (!completedSet[list[i].code] && list[i].difficulty === difficulty) {
+        return { challenge: list[i], index: i };
+      }
+    }
+    return null;
+  };
+  
+  // Try current difficulty first
+  var next = findUnsolvedInDifficulty(curDifficulty);
+  if (next) return next;
+  
+  // Try other difficulties in order: Easy -> Medium -> Hard
+  var difficultyOrder = ['Easy', 'Medium', 'Hard'];
+  for (var d = 0; d < difficultyOrder.length; d++) {
+    if (difficultyOrder[d] !== curDifficulty) {
+      next = findUnsolvedInDifficulty(difficultyOrder[d]);
+      if (next) return next;
+    }
+  }
+  
+  return null;
+}
+
+function animatePracticeSlideupXpNumber(el, fromNum, toNum, durationMs) {
+  if (!el || fromNum === toNum) {
+    return;
+  }
+  var startTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  function tick(now) {
+    var t = Math.min(1, (now - startTime) / durationMs);
+    var eased = 1 - Math.pow(1 - t, 3);
+    var val = Math.round(fromNum + (toNum - fromNum) * eased);
+    el.textContent = val;
+    if (t < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      el.textContent = toNum;
+      el.style.display = 'inline-block';
+      el.style.transition = 'transform 0.2s ease';
+      el.style.transform = 'scale(1.06)';
+      setTimeout(function () {
+        el.style.transform = 'scale(1)';
+      }, 200);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+function showCompletionSlideup(result, userStats) {
+  userStats = userStats || {};
+  var totalXP = (typeof userStats.xp === 'number' && isFinite(userStats.xp)) ? userStats.xp : 0;
+  var currentStreak = (typeof userStats.streaks === 'number' && isFinite(userStats.streaks)) ? userStats.streaks : 0;
+
+  var panel = document.getElementById('completion-slideup');
+  if (!panel) return;
+  var next = getNextChallenge();
+  var challengeName = challengeData ? challengeData.name : '';
+  var challengeCode = challengeData ? challengeData.code : '';
+  var isPerfect = (result.score === 100);
+  var isWeekly = challengeCode && challengeCode.indexOf('WEEKLY') === 0;
+  var nextIsLocked = (next && !userHasAccess && next.index >= FREE_CHALLENGE_COUNT && !(challengeData.challengeList[next.index] && challengeData.challengeList[next.index].weekly));
+  var ptsEarned = 0;
+  
+  if (userLoggedOn && !solutionUnlocked && isPerfect) {
+    ptsEarned = challengeData.points || 0;
+  }
+
+  var html = '<button class="slideup-close ga-featured ga-close-completion-slideup" onclick="closeSlideup()">&times;</button>';
+
+  // Shareable Results Card
+  html += '<div id="results-card" style="background:#fff;border-radius:12px;padding:24px;margin:0 auto 20px;max-width:400px;color:#282A35;position:relative;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.1)">';
+  
+  // Content
+  html += '<div style="position:relative;z-index:1">';
+  
+  // Badge
+  html += '<div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;color:#04AA6D">'
+    + (isPerfect ? 'Problem Solved' : 'Problem Attempted') + '</div>';
+  
+  // Main heading
+  html += '<h3 style="font-size:28px;font-weight:700;margin:0 0 8px;color:#282A35">'
+    + (isPerfect ? 'Well Done!' : 'Keep Going!') + '</h3>';
+  
+  // Challenge name
+  html += '<p style="font-size:16px;margin:0 0 20px;color:#666">' + escHtml(challengeName) + '</p>';
+  
+  // Stats row - different for logged in vs not logged in
+  if (userLoggedOn) {
+    // Logged in: Show detailed stats in 3-column layout
+    html += '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px">';
+    
+    // XP Earned this challenge
+    if (ptsEarned > 0) {
+      html += '<div style="background:#E7F5EE;border-radius:8px;padding:14px;text-align:center">';
+      html += '<div style="margin:0 auto 8px;width:40px;height:40px;background:#04AA6D;color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">XP</div>';
+      html += '<div style="font-size:28px;font-weight:700;margin-bottom:4px;color:#282A35">+' + ptsEarned + '</div>';
+      html += '<div style="font-size:11px;color:#666;text-transform:uppercase;letter-spacing:.05em">XP Earned</div>';
+      html += '</div>';
+    } else if (solutionUnlocked) {
+      html += '<div style="background:#F5F5F5;border-radius:8px;padding:14px;text-align:center">';
+      html += '<div style="font-size:24px;font-weight:700;margin-bottom:4px;color:#999">0</div>';
+      html += '<div style="font-size:11px;color:#666">Solution viewed</div>';
+      html += '</div>';
+    } else {
+      html += '<div style="background:#E7F5EE;border-radius:8px;padding:14px;text-align:center">';
+      html += '<div style="font-size:28px;font-weight:700;margin-bottom:4px;color:#282A35">' + result.score + '%</div>';
+      html += '<div style="font-size:11px;color:#666;text-transform:uppercase;letter-spacing:.05em">Score</div>';
+      html += '</div>';
+    }
+    
+    html += '<div style="background:#FFF4E6;border-radius:8px;padding:14px;text-align:center">';
+    html += '<div style="margin:0 auto 8px;width:40px;height:40px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 43 48" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 28.3147C0 39.1866 8.62988 48 20.648 48C32.6662 48 42.4089 39.1866 42.4089 28.3147C42.4089 16.4391 34.0874 7.3021 26.6681 0.526583C26.3281 0.216026 25.8182 0.179203 25.4495 0.455052C23.0134 2.27727 21.0501 4.77236 19.5597 7.94034C18.0644 11.1186 17.0726 14.8936 16.5843 19.2653C16.5189 19.8511 15.971 20.2697 15.4048 20.1058C13.7124 19.6161 12.2029 18.7388 10.8762 17.4737C9.5416 16.2011 8.22419 14.4474 6.92394 12.2125C6.55348 11.5758 5.64722 11.513 5.23907 12.1263C1.82501 17.2561 0 22.9643 0 28.3147Z" fill="#FF9600"/></svg></div>';
+    html += '<div style="font-size:28px;font-weight:700;margin-bottom:4px;color:#282A35">' + currentStreak + '</div>';
+    html += '<div style="font-size:11px;color:#666;text-transform:uppercase;letter-spacing:.05em">Day Streak</div>';
+    html += '</div>';
+    
+    html += '<div style="background:#E7F5EE;border-radius:8px;padding:14px;text-align:center">';
+    html += '<div class="user-profile-picture-wrapper" style="margin:0 auto 8px;display:flex;align-items:center;justify-content:center"><div id="completion-avatar" class="user-profile-picture" style="width:40px;height:40px;background-image:url(&quot;https://pathfinder.w3schools.com/pathfinder/league/assets/images/companion/base/base_lynx.svg&quot;);background-size:cover;background-position:center;border-radius:8px"></div></div>';
+    html += '<div id="completion-slideup-total-xp" style="font-size:28px;font-weight:700;margin-bottom:4px;display:inline-block;transform-origin:center;color:#282A35">' + totalXP + '</div>';
+    html += '<div style="font-size:11px;color:#666;text-transform:uppercase;letter-spacing:.05em">Total XP</div>';
+    html += '</div>';
+    
+    html += '</div>';
+  } else {
+    // Not logged in: Simple score display only
+    html += '<div style="background:#F5F5F5;border-radius:8px;padding:20px;margin-bottom:20px;text-align:center">';
+    html += '<div style="font-size:48px;font-weight:700;margin-bottom:8px;color:#282A35">' + result.score + '%</div>';
+    html += '<div style="font-size:14px;color:#666">Your Score</div>';
+    html += '</div>';
+  }
+  
+  // Login CTA for non-logged-in users
+  if (!userLoggedOn) {
+    html += '<div style="background:#E7F5EE;border-radius:8px;padding:14px;margin-bottom:16px;border:2px solid #04AA6D">';
+    html += '<div style="font-size:13px;font-weight:600;margin-bottom:8px;color:#282A35">Unlock Your Progress</div>';
+    html += '<div style="font-size:12px;color:#666;margin-bottom:10px">Sign in to earn XP, track your streak, and save your progress!</div>';
+    html += '<button onclick="if(typeof TopNavBar!==\'undefined\'&&typeof TopNavBar.showLoginDropdown===\'function\'){TopNavBar.showLoginDropdown();}else{window.open(\'https://profile.w3schools.com/log-in?redirect_url=\'+encodeURIComponent(window.location.href),\'_blank\');}" class="ga-featured ga-signin-from-results" style="display:inline-block;background:#04AA6D;color:#fff;padding:8px 16px;border-radius:6px;font-weight:700;font-size:13px;border:none;cursor:pointer;transition:all 0.2s" onmouseover="this.style.background=\'#059862\'" onmouseout="this.style.background=\'#04AA6D\'">Sign In / Create Account</button>';
+    html += '</div>';
+  }
+  
+  // Challenge a Friend button (always show for perfect score)
+  if (isPerfect) {
+    var challengeUrl = 'https://www.w3schools.com/practice/practice.php?problem=' + challengeCode + '&lang=' + currentLang;
+    html += '<div style="margin-top:16px;padding-top:16px;border-top:1px solid #E5E5E5">';
+    html += '<button id="challenge-friend-btn" class="ga-featured ga-challenge-friend" onclick="challengeFriend(\'' + challengeUrl + '\', \'' + escHtml(challengeName).replace(/'/g, "\\x27") + '\')" style="width:100%;background:#FFF;border:2px solid #E5E5E5;color:#282A35;padding:12px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:700;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px" onmouseover="this.style.borderColor=\'#04AA6D\';this.style.transform=\'translateY(-2px)\'" onmouseout="this.style.borderColor=\'#E5E5E5\';this.style.transform=\'translateY(0)\'">';
+    html += '<svg style="width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>';
+    html += '<span id="challenge-btn-text">Challenge a Friend</span>';
+    html += '</button>';
+    html += '<div id="challenge-feedback" style="font-size:12px;margin-top:8px;opacity:0;transition:opacity 0.3s;text-align:center;color:#666"></div>';
+    html += '</div>';
+  }
+  
+  // Share buttons (only for perfect score)
+  if (isPerfect) {
+    html += '<div style="margin-top:12px;padding-top:12px;border-top:1px solid #E5E5E5">';
+    html += '<div style="font-size:11px;margin-bottom:8px;color:#666;text-align:center">Share:</div>';
+    html += '<div style="display:flex;gap:8px;justify-content:center">';
+    
+    var shareText = encodeURIComponent('I just solved "' + challengeName + '" on W3Schools Practice! 💪 I think you can do it too, give it a try!');
+    var shareUrl = 'https://www.w3schools.com/practice/practice.php?problem=' + challengeCode;
+    
+    // LinkedIn
+    html += '<button class="ga-featured ga-share-linkedin" onclick="shareToLinkedIn(\'' + escHtml(challengeName).replace(/'/g, "\\x27") + '\', \'' + shareUrl + '\')" style="flex:1;background:#0077B5;border:none;color:#fff;padding:10px;border-radius:6px;cursor:pointer;font-size:11px;font-weight:600;transition:all 0.2s" onmouseover="this.style.background=\'#006399\'" onmouseout="this.style.background=\'#0077B5\'" title="Share on LinkedIn">';
+    html += '<svg style="width:16px;height:16px;vertical-align:middle" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>';
+    html += '</button>';
+    
+    // Twitter
+    html += '<button class="ga-featured ga-share-twitter" onclick="shareToTwitter(\'' + shareText + '\', \'' + shareUrl + '\')" style="flex:1;background:#000;border:none;color:#fff;padding:10px;border-radius:6px;cursor:pointer;font-size:11px;font-weight:600;transition:all 0.2s" onmouseover="this.style.background=\'#333\'" onmouseout="this.style.background=\'#000\'" title="Share on Twitter">';
+    html += '<svg style="width:16px;height:16px;vertical-align:middle" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+    html += '</button>';
+    
+    // Facebook
+    html += '<button class="ga-featured ga-share-facebook" onclick="shareToFacebook(\'' + shareUrl + '\')" style="flex:1;background:#1877F2;border:none;color:#fff;padding:10px;border-radius:6px;cursor:pointer;font-size:11px;font-weight:600;transition:all 0.2s" onmouseover="this.style.background=\'#0C63D4\'" onmouseout="this.style.background=\'#1877F2\'" title="Share on Facebook">';
+    html += '<svg style="width:16px;height:16px;vertical-align:middle" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>';
+    html += '</button>';
+    
+    html += '</div>';
+    html += '</div>';
+  }
+  
+  html += '</div>'; // Close relative container
+  html += '</div>'; // Close results card
+
+  // Next problem info with integrated button
+  if (next) {
+    if (nextIsLocked) {
+      // Locked next problem - not clickable
+      html += '<div style="background:#f5f5f5;border-radius:8px;padding:12px 16px;margin:0 auto 16px;max-width:400px">';
+      html += '<div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:#888;text-transform:uppercase;margin-bottom:4px">Next Problem</div>';
+      html += '<div style="font-size:15px;font-weight:600;color:#888">' + escHtml(next.challenge.name) + ' <span class="lock-icon" style="margin-left:4px"></span></div>';
+      html += '<div style="font-size:12px;color:#D4A843;margin-top:4px">' + (userFrozen ? 'Reactivate to unlock this problem' : 'Sign in to unlock this problem') + '</div>';
+      html += '</div>';
+      // Close button for locked state
+      html += '<div style="display:flex;gap:10px;justify-content:center;max-width:400px;margin:0 auto">';
+      html += '<button class="modal-btn modal-btn-gray ga-featured ga-close-slideup-locked" onclick="closeSlideup()" style="flex:1">Close</button>';
+      html += '</div>';
+    } else {
+      // Unlocked next problem - clickable card
+      html += '<div class="ga-featured ga-next-challenge" role="button" tabindex="0" onkeydown="_kbdActivate(event)" onclick="goToNextChallenge()" style="background:#04AA6D;border-radius:8px;padding:14px 18px;margin:0 auto 0;max-width:400px;cursor:pointer;transition:all 0.2s;box-shadow:0 2px 4px rgba(0,0,0,0.1)" onmouseover="this.style.background=\'#059862\';this.style.transform=\'translateY(-2px)\';this.style.boxShadow=\'0 4px 8px rgba(0,0,0,0.15)\'" onmouseout="this.style.background=\'#04AA6D\';this.style.transform=\'translateY(0)\';this.style.boxShadow=\'0 2px 4px rgba(0,0,0,0.1)\'">';
+      html += '<div style="display:flex;align-items:center;justify-content:space-between">';
+      html += '<div>';
+      html += '<div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:rgba(255,255,255,0.8);text-transform:uppercase;margin-bottom:4px">Next Problem</div>';
+      html += '<div style="font-size:16px;font-weight:600;color:#fff">' + escHtml(next.challenge.name) + '</div>';
+      html += '</div>';
+      html += '<div style="color:#fff;font-size:24px;font-weight:700;opacity:0.9">&rsaquo;</div>';
+      html += '</div>';
+      html += '</div>';
+    }
+  } else {
+    // All problems solved
+    html += '<div style="font-weight:600;color:#04AA6D;margin:10px 0 16px;text-align:center">You solved all problems!</div>';
+    html += '<div style="display:flex;gap:10px;justify-content:center;max-width:400px;margin:0 auto">';
+    html += '<button class="modal-btn modal-btn-gray ga-featured ga-close-slideup-completed" onclick="closeSlideup()" style="flex:1">Close</button>';
+    html += '</div>';
+  }
+
+  panel.innerHTML = html;
+  if (userLoggedOn && !solutionUnlocked && ptsEarned > 0) {
+    var xpRateForBump = (typeof MyLearning !== 'undefined' && typeof MyLearning.getXpRate === 'function')
+      ? MyLearning.getXpRate() : 1;
+    var actualXpBump = parseInt(ptsEarned * xpRateForBump, 10);
+    if (actualXpBump > 0 && isFinite(actualXpBump)) {
+      var totalXpEl = document.getElementById('completion-slideup-total-xp');
+      if (totalXpEl) {
+        var xpStartVal = totalXP;
+        var xpEndVal = totalXP + actualXpBump;
+        totalXpEl.textContent = xpStartVal;
+
+        var practiceSlideupXpDelayInMs = 300;
+
+        if (PracticeState._xpIncreased === true) {
+          setTimeout(function () {
+            Util.logDebug('Practice', 'xpIncreased -> instant');
+
+            animatePracticeSlideupXpNumber(totalXpEl, xpStartVal, xpEndVal, 700);
+          }, practiceSlideupXpDelayInMs);
+        } else {
+          var beforeLookupUtms = Util.getCurrentUtms();
+
+          Util.objFieldOnSetCallback({
+            scopeRef: PracticeState,
+            fieldName: '_xpIncreased',
+            treatNullAsUnset: true,
+            callback: function (res) {
+              if (res.error.code === '0') {
+                if (PracticeState._xpIncreased === true) {
+                  var afterLookupUtms = Util.getCurrentUtms();
+                  var lookupElapsedMs = afterLookupUtms - beforeLookupUtms;
+                  practiceSlideupXpDelayInMs -= lookupElapsedMs;
+                  if (practiceSlideupXpDelayInMs < 0) { practiceSlideupXpDelayInMs = 0; }
+
+                  Util.logDebug('Practice', 'xpIncreased -> after lookup: ', {
+                    'lookupElapsedMs': lookupElapsedMs,
+                    'practiceSlideupXpDelayInMs': practiceSlideupXpDelayInMs
+                  });
+
+                  setTimeout(function () {
+                    animatePracticeSlideupXpNumber(totalXpEl, xpStartVal, xpEndVal, 700);
+                  }, practiceSlideupXpDelayInMs);
+                }
+              } else {
+                Util.logError('Practice', 'xpIncreased -> lookup failed: ', res.error);
+              }
+            }
+          });
+        }
+      }
+    }
+  }
+  // Trigger slide-up animation
+  setTimeout(function() { panel.classList.add('open'); }, 50);
+
+  // Update avatar with user's profile picture (same logic as bottom-status.js)
+  if (userLoggedOn) {
+    var avatarEl = document.getElementById('completion-avatar');
+    if (avatarEl) {
+      var profilePictureUrl = null;
+      if (typeof UserSession !== 'undefined' && typeof UserSession.getCachedProfilePictureUrl === 'function') {
+        profilePictureUrl = UserSession.getCachedProfilePictureUrl();
+      }
+      if (profilePictureUrl) {
+        avatarEl.style.backgroundImage = "url('" + profilePictureUrl + "')";
+      }
+    }
+  }
+}
+
+function sharedApiFetchCompletionStats(callback) {
+  if (typeof window.SharedAPI !== 'undefined' && typeof window.SharedAPI.lazyFetchSelective === 'function') {
+    window.SharedAPI.lazyFetchSelective(['xp', 'streaks'], callback);
+    return;
+  }
+
+  callback(null);
+}
+
+// While submit is in flight, warm only xp + streak cache in parallel with grading (selective batch dedupes in-flight work).
+function warmSharedApiCacheDuringSubmit() {
+  sharedApiFetchCompletionStats(function () {});
+}
+
+// After a perfect score: read stats via SharedAPI (usually instant from cache warmed during submit), then open slideup (defaults xp/streaks to 0).
+function scheduleCompletionSlideup(submitResult) {
+  setTimeout(function () {
+    function openWithStats(stats) {
+      showCompletionSlideup(submitResult, stats);
+    }
+    sharedApiFetchCompletionStats(function (data) {
+      if (data) {
+        openWithStats({
+          xp: (typeof data.xp === 'number' && isFinite(data.xp)) ? data.xp : 0,
+          streaks: (typeof data.streaks === 'number' && isFinite(data.streaks)) ? data.streaks : 0
+        });
+      } else {
+        openWithStats({ xp: 0, streaks: 0 });
+      }
+    });
+  }, 600);
+}
+
+// Challenge a Friend function
+function challengeFriend(url, challengeName) {
+  var challengeText = 'Hey! I just solved "' + challengeName + '" on W3Schools Practice Problems. I think you can do it too! Give it a try: ' + url;
+  
+  // Try to copy to clipboard
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(challengeText).then(function() {
+      showChallengeFeedback('Challenge link copied! Share it with your friends.', true);
+    }).catch(function() {
+      fallbackCopyChallenge(challengeText);
+    });
+  } else {
+    fallbackCopyChallenge(challengeText);
+  }
+}
+
+function fallbackCopyChallenge(text) {
+  // Fallback for older browsers
+  var textArea = document.createElement('textarea');
+  textArea.value = text;
+  textArea.style.position = 'fixed';
+  textArea.style.left = '-999999px';
+  document.body.appendChild(textArea);
+  textArea.select();
+  try {
+    document.execCommand('copy');
+    showChallengeFeedback('Challenge link copied! Share it with your friends.', true);
+  } catch (err) {
+    showChallengeFeedback('Could not copy. Please copy the URL manually.', false);
+  }
+  document.body.removeChild(textArea);
+}
+
+function showChallengeFeedback(message, success) {
+  var feedback = document.getElementById('challenge-feedback');
+  var btnText = document.getElementById('challenge-btn-text');
+  if (feedback && btnText) {
+    feedback.textContent = message;
+    feedback.style.opacity = '1';
+    feedback.style.color = success ? 'rgba(255,255,255,0.95)' : 'rgba(255,200,200,0.95)';
+    
+    if (success) {
+      btnText.textContent = 'Copied!';
+      setTimeout(function() {
+        btnText.textContent = 'Challenge a Friend';
+        feedback.style.opacity = '0';
+      }, 3000);
+    } else {
+      setTimeout(function() {
+        feedback.style.opacity = '0';
+      }, 4000);
+    }
+  }
+}
+
+// Social sharing functions
+function shareToTwitter(text, url) {
+  var twitterUrl = 'https://twitter.com/intent/tweet?text=' + text + '&url=' + encodeURIComponent(url) + '&hashtags=W3Schools,Coding';
+  window.open(twitterUrl, '_blank', 'width=550,height=420');
+}
+
+function shareToLinkedIn(title, url) {
+  var linkedInUrl = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url);
+  window.open(linkedInUrl, '_blank', 'width=550,height=420');
+}
+
+function shareToFacebook(url) {
+  var facebookUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+  window.open(facebookUrl, '_blank', 'width=550,height=420');
+}
+
+function closeSlideup() {
+  var panel = document.getElementById('completion-slideup');
+  if (panel) panel.classList.remove('open');
+}
+
+function goToNextChallenge() {
+  var next = getNextChallenge();
+  if (next) {
+    window.location.href = '/practice/practice.php?problem='
+      + encodeURIComponent(next.challenge.code) + '&lang=' + encodeURIComponent(currentLang);
+  }
+}
+
+// -------------------------------------------------------
+// Submissions — backed by My Learning API
+// -------------------------------------------------------
+
+// Key used only for reading legacy localStorage entries during migration
+function getSubmissionsKey() {
+  return 'w3p_submissions_' + problemCode + '_' + currentLang;
+}
+
+// Async. callback receives array of submission objects in the format:
+// { code, score, passed, total, time, tests, status, yourOutputTest1, expectedOutputTest1 }
+function getSubmissions(callback) {
+  if (!callback) return; // async only
+  if (!userLoggedOn || typeof MyLearning === 'undefined' || typeof MyLearning.fetchPracticeProgress !== 'function') {
+    callback([]);
+    return;
+  }
+  MyLearning.fetchPracticeProgress({ topic: currentLang, problemId: problemCode }, function(res) {
+    var subs = (res.error.code === '0' && res.data && Array.isArray(res.data.submissions)) ? res.data.submissions : [];
+    callback(subs);
+  });
+}
+
+function saveSubmission(code, result) {
+  if (!userLoggedOn) return;
+  if (typeof MyLearning === 'undefined' || typeof MyLearning.submitPracticeAttempt !== 'function' || !challengeData) return;
+  // Field order kept 1:1 with legacy localStorage format so bulk migration is format-compatible
+  // Store all test cases, not the first 4 — a 4-cap next to a sub-100% score renders as
+  // the self-contradictory "4/4 judges passed / 80%" in the Submissions tab.
+  var allTests = result.tests || [];
+  var judgeTotal = allTests.length;
+  var judgePassedCount = 0;
+  for (var cp = 0; cp < judgeTotal; cp++) { if (allTests[cp] && allTests[cp].passed) judgePassedCount++; }
+
+  MyLearning.submitPracticeAttempt(
+    {
+      code: code,                                     // user's submitted source code
+      score: result.score,
+      passed: judgePassedCount,                       // test cases passed, all of them
+      total: judgeTotal,                              // test cases run, all of them
+      time: new Date().toISOString(),                 // ISO timestamp
+      tests: allTests,                                // every test case result object
+      status: result.status || '',                    // e.g. 'Correct', 'Wrong Answer', 'Compilation Error'
+      yourOutputTest1: result.yourOutputTest1 || '',  // actual output of test 1 (for diff display)
+      expectedOutputTest1: result.expectedOutputTest1 || '', // expected output of test 1 (for diff display)
+      // New fields appended (not in legacy localStorage entries):
+      problemId: challengeData.code,
+      topic: currentLang,
+      solutionViewed: solutionUnlocked               // true means user forfeited XP by viewing solution
+    }, 
+    function(res) {
+      Util.logDebug('Practice', 'submitPracticeAttempt -> callback -> res: ', res);
+
+      if (res.error.code === '0') {
+        if (typeof res.data.xpIncreased !== 'undefined') {
+          PracticeState._xpIncreased = res.data.xpIncreased;
+        }
+      } else {
+        Util.logError('Practice', 'submitPracticeAttempt -> failed -> res: ', res);
+      }
+    }
+  );
+
+  updatePracticeProgressBar();
+}
+
+function renderSubmissionsList() {
+  var listEl = document.getElementById('submissions-list');
+  if (!listEl) return;
+  listEl.innerHTML = '<div style="color:#aaa;font-size:14px;padding:16px 0">Loading...</div>';
+  getSubmissions(function(subs) {
+    if (subs.length === 0) {
+      listEl.innerHTML = '<div style="color:#aaa;font-size:14px;padding:16px 0">No submissions yet. Submit your code to see it here.</div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < subs.length; i++) {
+      var s = subs[i];
+      var d = new Date(s.time);
+      var dateStr = d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+      var scoreColor = s.score === 100 ? '#04AA6D' : (s.score >= 50 ? '#f0a030' : '#e06c75');
+      var icon = s.score === 100 ? '&#10003;' : (s.score > 0 ? '&#9679;' : '&#10007;');
+      // Attempts saved before the 4-test-case cap was lifted can read "4/4 passed" next to
+      // a sub-100% score. Trust the score over the stale counts in that case.
+      var judgeLine = (s.score < 100 && s.total > 0 && s.passed >= s.total)
+        ? 'Some test cases failed'
+        : s.passed + '/' + s.total + ' test cases passed';
+      html += '<div class="submission-item" role="button" tabindex="0" onkeydown="_kbdActivate(event)" onclick="loadSubmissionToEditor(' + i + ')">'
+        + '<div style="display:flex;align-items:center;gap:10px">'
+        + '<span style="color:' + scoreColor + ';font-size:18px;font-weight:700;min-width:50px">' + icon + ' ' + s.score + '%</span>'
+        + '<div>'
+        + '<div style="font-size:13px;color:#333;font-weight:600">' + judgeLine + '</div>'
+        + '<div style="font-size:12px;color:#999">' + dateStr + '</div>'
+        + '</div>'
+        + '</div>'
+        + '<div style="font-size:12px;color:#04AA6D;font-weight:600">Load &rsaquo;</div>'
+        + '</div>';
+    }
+    listEl.innerHTML = html;
+  });
+}
+
+function loadSubmissionToEditor(idx) {
+  getSubmissions(function(subs) {
+  if (!subs[idx] || !editor) return;
+  var sub = subs[idx];
+  editor.setValue(sub.code);
+  showTab('problem');
+
+  // Flash the editor to show code was loaded
+  var wrapper = document.querySelector('.editor-wrapper');
+  if (wrapper) {
+    wrapper.style.transition = 'opacity 0.15s';
+    wrapper.style.opacity = '0.3';
+    setTimeout(function() { wrapper.style.opacity = '1'; }, 150);
+  }
+
+  // Restore judge results if available
+  if (sub.tests && sub.tests.length > 0) {
+    var restored = {
+      score: sub.score,
+      passed: sub.passed,
+      total: sub.total,
+      status: sub.status || (sub.score === 100 ? 'Correct' : 'Wrong Answer'),
+      tests: sub.tests,
+      yourOutputTest1: sub.yourOutputTest1 || '',
+      expectedOutputTest1: sub.expectedOutputTest1 || ''
+    };
+    renderTestResults(restored);
+    // Open test cases panel
+    var panel = document.getElementById('testcase-panel');
+    if (panel) {
+      panel.style.minHeight = '120px';
+      panel.style.maxHeight = '45%';
+      document.getElementById('testcase-toggle').innerHTML = '&#9650;';
+    }
+  }
+  }); // getSubmissions callback
+}
+
+// -------------------------------------------------------
+// Diff: character-level diff between expected and actual
+// -------------------------------------------------------
+function buildDiff(expected, actual) {
+  var expLines = expected.split('\n');
+  var actLines = actual.split('\n');
+  // If line counts differ, do full-text char diff so newlines show as differences
+  if (expLines.length !== actLines.length) {
+    return charDiff(expected, actual);
+  }
+  var html = '';
+  for (var i = 0; i < expLines.length; i++) {
+    var eLine = expLines[i];
+    var aLine = actLines[i];
+    if (eLine === aLine) {
+      html += '<span class="diff-line" style="color:#ccc">' + escHtml(aLine) + '</span>';
+    } else {
+      // Character-level diff for this line
+      html += '<span class="diff-line">';
+      html += charDiff(eLine, aLine);
+      html += '</span>';
+    }
+  }
+  return html;
+}
+
+function charDiff(expected, actual) {
+  // Simple LCS-based char diff
+  var m = expected.length, n = actual.length;
+  // For very long strings, fall back to line-level
+  if (m > 500 || n > 500) {
+    return '<span class="diff-char-del">' + escHtml(expected) + '</span> '
+      + '<span class="diff-char-add">' + escHtml(actual) + '</span>';
+  }
+  var dp = [];
+  for (var i = 0; i <= m; i++) {
+    dp[i] = [];
+    for (var j = 0; j <= n; j++) {
+      if (i === 0) dp[i][j] = j;
+      else if (j === 0) dp[i][j] = i;
+      else if (expected[i-1] === actual[j-1]) dp[i][j] = dp[i-1][j-1];
+      else dp[i][j] = 1 + Math.min(dp[i-1][j-1], dp[i-1][j], dp[i][j-1]);
+    }
+  }
+  // Backtrack to build result
+  var result = [];
+  var ii = m, jj = n;
+  while (ii > 0 || jj > 0) {
+    if (ii > 0 && jj > 0 && expected[ii-1] === actual[jj-1]) {
+      result.unshift({type:'same', ch: expected[ii-1]});
+      ii--; jj--;
+    } else if (jj > 0 && (ii === 0 || dp[ii][jj-1] <= dp[ii-1][jj])) {
+      result.unshift({type:'add', ch: actual[jj-1]});
+      jj--;
+    } else {
+      result.unshift({type:'del', ch: expected[ii-1]});
+      ii--;
+    }
+  }
+  var html = '', lastType = '', buf = '';
+  for (var k = 0; k < result.length; k++) {
+    if (result[k].type !== lastType) {
+      if (buf) html += wrapDiffBuf(lastType, buf);
+      buf = '';
+      lastType = result[k].type;
+    }
+    buf += result[k].ch;
+  }
+  if (buf) html += wrapDiffBuf(lastType, buf);
+  return html;
+}
+
+function wrapDiffBuf(type, buf) {
+  var escaped = escHtml(buf).replace(/\n/g, '<br>');
+  if (type === 'add') return '<span class="diff-char-add">' + escaped + '</span>';
+  if (type === 'del') return '<span class="diff-char-del">' + escaped + '</span>';
+  return '<span style="color:#ccc">' + escaped + '</span>';
+}
+
+// -------------------------------------------------------
+// Sphere Engine returns the output of every test case in a single block, each part
+// preceded by a "DATASET NUMBER: n" header. Split it into one entry per test case,
+// index 0 being test case 1. Dataset numbering has been seen both 0- and 1-based, so
+// normalise against the lowest number in the block rather than assuming either.
+// -------------------------------------------------------
+function splitDatasetOutputs(preText) {
+  var re = /DATASET NUMBER:[ \t]*(\d+)[ \t]*\r?\n?/gi;
+  var marks = [], m;
+  while ((m = re.exec(preText)) !== null) {
+    marks.push({ num: parseInt(m[1], 10), bodyStart: re.lastIndex, headStart: m.index });
+  }
+  // No headers: the whole block is a single test case's output.
+  if (marks.length === 0) {
+    var only = preText.replace(/\s+$/, '');
+    return only === '' ? [] : [only];
+  }
+  var base = marks[0].num;
+  for (var b = 1; b < marks.length; b++) { if (marks[b].num < base) base = marks[b].num; }
+  // Some submit.php responses carry no header on the first dataset, so that output sits
+  // ahead of the first "DATASET NUMBER:" line. Treat the leading text as the dataset
+  // before the first header. Dropping it shifts every later output one test case
+  // earlier, which shows each case the next case's output.
+  var lead = preText.substring(0, marks[0].headStart).replace(/\s+$/, '');
+  if (lead !== '') base--;
+  var out = [];
+  if (lead !== '') out[0] = lead;
+  for (var i = 0; i < marks.length; i++) {
+    var bodyEnd = (i + 1 < marks.length) ? marks[i + 1].headStart : preText.length;
+    var idx = marks[i].num - base;
+    if (idx < 0) continue;
+    out[idx] = preText.substring(marks[i].bodyStart, bodyEnd).replace(/\s+$/, '');
+  }
+  // Fill any gap left by a test case that produced no output at all.
+  for (var f = 0; f < out.length; f++) { if (typeof out[f] !== 'string') out[f] = ''; }
+  return out;
+}
+
+// -------------------------------------------------------
+// Parse the HTML response from submit.php into structured data
+// -------------------------------------------------------
+function parseSubmitResponse(html) {
+  var parser = new DOMParser();
+  var doc = parser.parseFromString(html, 'text/html');
+  var result = { score: 0, total: 0, passed: 0, status: '', tests: [],
+                 expectedOutputTest1: '', yourOutputTest1: '', testOutputs: [] };
+
+  var allText = doc.body ? doc.body.textContent : '';
+
+  // Look for "X/Y test cases passed"
+  var tcMatch = allText.match(/(\d+)\/(\d+)\s*test\s*cases?\s*passed/i);
+  if (tcMatch) {
+    result.passed = parseInt(tcMatch[1]);
+    result.total = parseInt(tcMatch[2]);
+    result.score = result.total > 0 ? Math.round((result.passed / result.total) * 100) : 0;
+  }
+
+  // Look for percentage
+  var pctMatch = allText.match(/(\d+)\s*%/);
+  if (pctMatch && !tcMatch) {
+    result.score = parseInt(pctMatch[1]);
+  }
+
+  // Parse individual test case status lines
+  var testLines = allText.match(/test\s*#?\d+[^()\n]*(?:\(\d+\s*pts?\))?/gi) || [];
+  for (var i = 0; i < testLines.length; i++) {
+    var line = testLines[i];
+    var pass = /accepted|correct|passed/i.test(line);
+    var ptsMatch = line.match(/\((\d+)\s*pts?\)/i);
+    result.tests.push({
+      label: line.trim(),
+      passed: pass,
+      points: ptsMatch ? parseInt(ptsMatch[1]) : 0
+    });
+  }
+  if (result.tests.length === 0 && result.total > 0) {
+    // No per-test lines in the response: we know how many passed but not which ones, so
+    // this ordering is a placeholder. Flag it so the UI does not name a specific test
+    // case as the failing one on the strength of a guess.
+    result.testsInferred = true;
+    for (var t = 0; t < result.total; t++) {
+      result.tests.push({ label: 'Test #' + t, passed: t < result.passed, points: 0 });
+    }
+  }
+
+  // Extract "Your Output", "Compilation Info", and "Error Output" from the submit.php HTML response
+  var outputLabel = doc.querySelectorAll('.section-label');
+  var yourOutputParts = [];
+  for (var ol = 0; ol < outputLabel.length; ol++) {
+    var labelText = outputLabel[ol].textContent || '';
+    var preEl = outputLabel[ol].nextElementSibling;
+    if (!preEl || preEl.tagName !== 'PRE') continue;
+    var preText = preEl.textContent || '';
+
+    if (/your\s*output/i.test(labelText)) {
+      // Collect every "Your Output" section rather than overwriting on each one. This
+      // loop used to assign, so when the response carried more than one such section the
+      // last one won and the panel showed some other test case's output.
+      yourOutputParts.push(preText);
+    } else if (/compilation\s*info/i.test(labelText)) {
+      result.compilationError = preText.trim();
+    } else if (/error\s*output/i.test(labelText)) {
+      result.errorOutput = preText.trim();
+    }
+  }
+
+  if (yourOutputParts.length) {
+    var joined = yourOutputParts.join('\n');
+    // Only trust per-test-case indexing when the response actually labels the datasets.
+    // Without DATASET NUMBER headers we have one blob of output and no way to know which
+    // test case produced it, so the Result tab must not present it as test case 1's.
+    result.outputIsPerTestCase = /DATASET NUMBER:/i.test(joined);
+    result.testOutputs = splitDatasetOutputs(joined);
+    result.yourOutputTest1 = result.testOutputs.length ? result.testOutputs[0] : '';
+    if (!result.outputIsPerTestCase && result.total > 1) {
+      result.testOutputs = [];   // unusable per test case
+    }
+    // One output per test case, or none at all. If the judge scored more cases than the
+    // response accounts for, the positions no longer line up and showing these outputs
+    // would label each case with another case's result.
+    if (result.total > 0 && result.testOutputs.length !== result.total) {
+      result.testOutputs = [];
+    }
+  }
+
+  // Expected output for Test 1 comes from the example data (known)
+  if (challengeData && challengeData.example && challengeData.example.output) {
+    result.expectedOutputTest1 = challengeData.example.output;
+  }
+
+  // Determine overall status
+  if (result.score === 100) {
+    result.status = 'Correct';
+  } else if (/compile\s*error|compilation\s*error/i.test(allText)) {
+    result.status = 'Compilation Error';
+  } else if (/runtime\s*error/i.test(allText)) {
+    result.status = 'Runtime Error';
+  } else if (/time\s*limit/i.test(allText)) {
+    result.status = 'Time Limit Exceeded';
+  } else if (result.score > 0) {
+    result.status = 'Wrong Answer';
+  } else {
+    result.status = 'Wrong Answer';
+  }
+
+  result.rawHtml = html;
+  return result;
+}
+
+// -------------------------------------------------------
+// Generate smart feedback by comparing expected vs actual
+// -------------------------------------------------------
+function generateFeedback(expected, actual) {
+  if (!expected || !actual) return '';
+  var expLines = expected.split('\n');
+  var actLines = actual.split('\n');
+  var hints = [];
+
+  if (actLines.length !== expLines.length) {
+    hints.push('Expected <strong>' + expLines.length + ' line' + (expLines.length !== 1 ? 's' : '') + '</strong> of output, but got <strong>' + actLines.length + '</strong>.');
+  }
+
+  var maxLines = Math.min(expLines.length, actLines.length);
+  for (var i = 0; i < maxLines; i++) {
+    var e = expLines[i], a = actLines[i];
+    if (e === a) continue;
+    // Check for extra/missing spaces
+    if (e.trim() === a.trim()) {
+      hints.push('Line ' + (i+1) + ': correct text but <strong>extra or missing spaces</strong>.');
+      continue;
+    }
+    // Check for case difference
+    if (e.toLowerCase() === a.toLowerCase()) {
+      hints.push('Line ' + (i+1) + ': correct text but <strong>wrong capitalization</strong>.');
+      continue;
+    }
+    // Find first differing character
+    var pos = 0;
+    while (pos < e.length && pos < a.length && e[pos] === a[pos]) pos++;
+    if (pos > 0) {
+      var snippet = a.substring(Math.max(0, pos-5), pos+10);
+      hints.push('Line ' + (i+1) + ': differs at position ' + (pos+1) + ' near <code class="w3-codespan">' + escHtml(snippet) + '</code>.');
+    } else {
+      hints.push('Line ' + (i+1) + ': <strong>completely different</strong> - expected <code class="w3-codespan">' + escHtml(e.substring(0,40)) + '</code>');
+    }
+    // Check for common typos
+    if (a.indexOf(e) >= 0 || e.indexOf(a) >= 0) {
+      hints.push('Line ' + (i+1) + ': your output contains extra or missing characters.');
+    }
+    if (hints.length >= 5) break;
+  }
+  return hints.length > 0 ? '<ul style="margin:8px 0;padding-left:20px">' + hints.map(function(h) { return '<li style="font-size:13px;margin:4px 0">' + h + '</li>'; }).join('') + '</ul>' : '';
+}
+
+// -------------------------------------------------------
+// Compare two outputs the way the judge does: trailing blank lines, trailing spaces and
+// runs of whitespace inside a line are all ignored. The Sphere judge is whitespace
+// tolerant, which is why `console.log("Area: ", x)` — printing two spaces after the
+// colon — is accepted even though the expected output has one. Using a strict comparison
+// here would make an accepted answer look like a mismatch.
+// -------------------------------------------------------
+function looseEqual(a, b) {
+  return normalizeOutput(a) === normalizeOutput(b);
+}
+
+function normalizeOutput(s) {
+  var lines = String(s == null ? '' : s).split(/\r?\n/);
+  while (lines.length && lines[lines.length - 1].trim() === '') lines.pop();
+  for (var i = 0; i < lines.length; i++) {
+    lines[i] = lines[i].replace(/\s+/g, ' ').replace(/^ | $/g, '');
+  }
+  return lines.join('\n');
+}
+
+// -------------------------------------------------------
+// Input for test case `idx` (0-based). Test 1 uses defaultInput, the rest testInputs.
+// Returns '' when the judge ran more test cases than the problem publishes inputs for.
+// -------------------------------------------------------
+function testCaseInput(idx) {
+  if (!challengeData) return '';
+  if (idx === 0) return challengeData.defaultInput || '';
+  var inputs = challengeData.testInputs;
+  if (inputs && typeof inputs[idx - 1] === 'string') return inputs[idx - 1];
+  return '';
+}
+
+// -------------------------------------------------------
+// Result tab body for the case "test 1 passed, a later test case failed". We publish the
+// expected output for test 1 only, so show the failing case's input and the learner's
+// own output for it and say plainly that the expected value is not shown — never a diff
+// of test 1, which would compare a passing output against itself.
+// -------------------------------------------------------
+function renderLaterFailure(result, firstFail, testCount, failCount) {
+  var html = '';
+  var plural = testCount === 1 ? 'test case' : 'test cases';
+
+  // Per-test verdicts were inferred from the score, so the position of the failure is a
+  // placeholder. Report the count and send them to Details rather than accuse a case.
+  if (result.testsInferred) {
+    return '<div style="font-size:13px;color:#ccc;margin-bottom:10px">'
+      + 'Test case 1 passed, so your output format is right, but '
+      + failCount + ' of ' + testCount + ' ' + plural + ' failed. '
+      + 'The <strong>Details</strong> tab lists every input and what your code printed for it — '
+      + 'compare those against what the problem asks for to find the case your logic misses.'
+      + '</div>';
+  }
+
+  // The judge scored more test cases than we have per-case results for (older stored
+  // attempts kept only the first 4), so we cannot name which one failed.
+  if (firstFail < 0) {
+    html += '<div style="font-size:13px;color:#ccc;margin-bottom:10px">'
+      + 'This attempt scored ' + result.score + '%, so at least one test case failed, but the '
+      + testCount + ' test ' + (testCount === 1 ? 'case' : 'cases') + ' saved with it all passed — '
+      + 'it was recorded before the full test case list was stored. '
+      + 'Re-submit your code to see which test case fails.'
+      + '</div>';
+    return html;
+  }
+
+  var failInput = testCaseInput(firstFail);
+  var hasOutputs = result.testOutputs && typeof result.testOutputs[firstFail] === 'string';
+  var failOutput = hasOutputs ? result.testOutputs[firstFail] : '';
+
+  html += '<div style="font-size:13px;color:#ccc;margin-bottom:10px">'
+    + 'Test case 1 passed, so your output format is right. '
+    + failCount + ' of ' + testCount + ' ' + plural + ' still failed — the first is '
+    + '<strong>test case ' + (firstFail + 1) + '</strong>.'
+    + '</div>';
+
+  html += '<div style="border:1px solid #3a3a4a;border-radius:6px;padding:12px;background:#262838">'
+    + '<div style="font-weight:700;font-size:13px;margin-bottom:6px">'
+    + '<span style="color:#e06c75">&#10007;</span> Test Case ' + (firstFail + 1)
+    + ': <span style="color:#e06c75">Wrong Answer</span></div>';
+
+  if (failInput) {
+    html += '<div class="tc-section" style="margin-top:6px">'
+      + '<div class="tc-section-title">Input</div>'
+      + '<div class="tc-output">' + escHtml(failInput) + '</div>'
+      + '</div>';
+  }
+
+  if (hasOutputs) {
+    html += '<div class="tc-section" style="margin-top:6px">'
+      + '<div class="tc-section-title">Your Output</div>'
+      + '<div class="tc-output" style="color:#fff">'
+      + (failOutput !== '' ? escHtml(failOutput) : '<span style="color:#888;font-style:italic">(no output)</span>')
+      + '</div>'
+      + '</div>';
+  }
+
+  html += '<div class="tc-section" style="margin-top:6px">'
+    + '<div class="tc-section-title">Expected Output</div>'
+    + '<div style="font-size:13px;color:#888;font-style:italic;padding:4px 0">'
+    + 'Hidden for this test case.'
+    + '</div>'
+    + '</div>';
+
+  html += '</div>';
+
+  html += '<div class="tc-section" style="margin-top:10px">'
+    + '<div class="tc-section-title" style="color:#f0a030">&#9888; Hint</div>'
+    + '<div style="font-size:13px;color:#ccc;padding:4px 0">'
+    + 'Your solution works for the example but not for every input. Work through '
+    + (failInput ? 'the input above' : 'the failing test case') + ' by hand and compare it '
+    + 'with what your code does. See the <strong>Details</strong> tab for all test cases.'
+    + '</div>'
+    + '</div>';
+
+  return html;
+}
+
+// -------------------------------------------------------
+// Render test case results with tabs
+// -------------------------------------------------------
+function renderTestResults(result) {
+  testResults = result;
+  var tabsEl = document.getElementById('testcase-tabs');
+  var contentEl = document.getElementById('result-content');
+
+  // Count test cases — every one the judge reported, not just the first 4
+  var testCount = result.tests.length;
+  var judgePassed = 0;
+  for (var jp = 0; jp < testCount; jp++) { if (result.tests[jp].passed) judgePassed++; }
+
+  // Build two tabs: Result + Details
+  var tabsHtml = '<div class="tc-tab active" role="button" tabindex="0" onkeydown="_kbdActivate(event)" onclick="showTestTab(-1)">Result</div>'
+    + '<div class="tc-tab" role="button" tabindex="0" onkeydown="_kbdActivate(event)" onclick="showTestTab(0)">Details</div>';
+  tabsEl.innerHTML = tabsHtml;
+  tabsEl.style.display = 'flex';
+
+  // --- Result tab content ---
+  var isPassed = result.score === 100;
+  var statusLabel = isPassed ? '&#10003; Correct' : '&#10007; ' + escHtml(result.status);
+  var resultHtml = '<div class="tc-status ' + (isPassed ? 'pass' : 'fail') + '" style="font-size:16px;margin-bottom:12px">'
+    + statusLabel
+    + '</div>';
+
+  // Which test case actually failed? Test 1 is the only one whose expected output we
+  // publish (it is the worked example), so a real diff is only possible when test 1 is
+  // the failing one. Diffing test 1 after test 1 passed shows two identical strings
+  // under a "Wrong Answer" heading, which reads as a broken grader — so don't.
+  var firstFail = -1;
+  for (var ff = 0; ff < testCount; ff++) {
+    if (!result.tests[ff].passed) { firstFail = ff; break; }
+  }
+  var failCount = testCount - judgePassed;
+
+  var test1Output = result.yourOutputTest1 || '';
+  var expected1 = result.expectedOutputTest1 || '';
+
+  // A 100% score means the judge accepted the output of every test case. If the output we
+  // scraped for test 1 disagrees with test 1's expected output, the scraped value is not
+  // test 1's — showing the two side by side under "Correct" reads as the grader
+  // contradicting itself, which is what learners report. Suppress the comparison instead
+  // of presenting a mismatch we know to be a display artefact.
+  var outputTrustworthy = !isPassed || looseEqual(test1Output, expected1);
+
+  if (isPassed && !outputTrustworthy) {
+    resultHtml += '<div class="tc-section">'
+      + '<div class="tc-section-title">Expected Output</div>'
+      + '<div class="tc-output" style="color:#04AA6D">' + escHtml(expected1) + '</div>'
+      + '</div>'
+      + '<div style="font-size:13px;color:#ccc;padding:4px 0">'
+      + 'Your program produced an accepted answer for every test case. See the '
+      + '<strong>Details</strong> tab for each test case and its input.'
+      + '</div>';
+  } else if (isPassed || firstFail === 0) {
+    // Test 1 is the informative case: show it against its known expected output.
+    if (expected1 || test1Output) {
+      var displayOutput = test1Output !== '' ? escHtml(test1Output) : '<span style="color:#888;font-style:italic">(no output)</span>';
+      resultHtml += '<div class="output-compare">'
+        + '<div class="tc-section">'
+        + '<div class="tc-section-title">Your Output</div>'
+        + '<div class="tc-output" style="color:#fff">' + displayOutput + '</div>'
+        + '</div>'
+        + '<div class="tc-section">'
+        + '<div class="tc-section-title">Expected Output</div>'
+        + '<div class="tc-output" style="color:#04AA6D">' + escHtml(expected1) + '</div>'
+        + '</div>'
+        + '</div>';
+
+      if (!isPassed) {
+        var feedback = generateFeedback(expected1, test1Output);
+        if (feedback.indexOf('completely different') === -1) {
+          resultHtml += '<div class="tc-section" style="margin-top:10px">'
+            + '<div class="tc-section-title">Differences</div>'
+            + '<div class="tc-output">' + buildDiff(expected1, test1Output) + '</div>'
+            + '</div>';
+        }
+        if (feedback) {
+          resultHtml += '<div class="tc-section">'
+            + '<div class="tc-section-title" style="color:#f0a030">&#9888; Hint</div>'
+            + feedback
+            + '</div>';
+        }
+      }
+    }
+  } else {
+    // Test 1 passed but a later test case failed. Point at the failing case instead.
+    resultHtml += renderLaterFailure(result, firstFail, testCount, failCount);
+  }
+
+  contentEl.innerHTML = resultHtml;
+  activeTab = -1;
+}
+
+function showTestTab(idx) {
+  activeTab = idx;
+  var tabs = document.querySelectorAll('.tc-tab');
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].classList.remove('active');
+  }
+  if (idx === -1) {
+    tabs[0].classList.add('active');
+    renderTestResults(testResults);
+  } else {
+    tabs[1].classList.add('active');
+    showDetailsTab();
+  }
+}
+
+function showDetailsTab() {
+  var contentEl = document.getElementById('result-content');
+  var result = testResults;
+  if (!result || !result.tests) return;
+
+  // Show every test case the judge ran — problems with 5+ test cases used to have the
+  // extras silently hidden, which made a sub-100% score look like "all tests passed".
+  var testCount = result.tests.length;
+  var judgePassed = 0;
+  for (var jp = 0; jp < testCount; jp++) { if (result.tests[jp].passed) judgePassed++; }
+
+  // Compilation error: show error details and skip test cases
+  if (result.compilationError && result.status === 'Compilation Error') {
+    var html = '<div style="font-size:13px;color:#888;margin-bottom:10px;font-style:italic">'
+      + 'Your code could not be compiled, so no output was produced and no test cases were run.'
+      + '</div>'
+      + '<div class="tc-section">'
+      + '<div class="tc-section-title" style="color:#e06c75">Compilation Error</div>'
+      + '<div class="tc-output" style="color:#e06c75;white-space:pre-wrap;font-family:Consolas,monospace;font-size:12px">' + escHtml(result.compilationError) + '</div>'
+      + '</div>';
+    contentEl.innerHTML = html;
+    return;
+  }
+
+  // Runtime error: show error details before test cases
+  var errorHtml = '';
+  if (result.errorOutput && result.status === 'Runtime Error') {
+    errorHtml = '<div style="font-size:13px;color:#888;margin-bottom:10px;font-style:italic">'
+      + 'Your code crashed during execution.'
+      + '</div>'
+      + '<div class="tc-section" style="margin-bottom:14px">'
+      + '<div class="tc-section-title" style="color:#e06c75">Runtime Error</div>'
+      + '<div class="tc-output" style="color:#e06c75;white-space:pre-wrap;font-family:Consolas,monospace;font-size:12px">' + escHtml(result.errorOutput) + '</div>'
+      + '</div>';
+  }
+
+  // When verdicts are inferred we know the count but not which cases failed, so the
+  // per-case verdict is withheld instead of guessed.
+  var inferred = !!result.testsInferred && judgePassed < testCount;
+  var passLine = '';
+  if (judgePassed > 0 && judgePassed < testCount) {
+    passLine = '<br>Only ' + judgePassed + ' of ' + testCount + ' passed.'
+      + (inferred ? ' The judge did not report which ones, so each case below shows its input and what your code printed.' : '');
+  }
+  var html = errorHtml + '<div style="font-size:13px;color:#888;margin-bottom:14px">'
+    + 'Your code was tested against ' + testCount + ' test cases with different inputs.'
+    + passLine
+    + '</div>';
+
+  for (var i = 0; i < testCount; i++) {
+    var t = result.tests[i];
+    var judgeLabel = 'Test Case ' + (i + 1);
+    var statusIcon = inferred
+      ? '<span style="color:#888">&#8226;</span>'
+      : (t.passed
+          ? '<span style="color:#04AA6D">&#10003;</span>'
+          : '<span style="color:#e06c75">&#10007;</span>');
+    var statusText = inferred ? 'Not reported' : (t.passed ? 'Accepted' : 'Wrong Answer');
+    var statusColor = inferred ? '#888' : (t.passed ? '#04AA6D' : '#e06c75');
+
+    html += '<div style="border:1px solid #3a3a4a;border-radius:6px;padding:12px;margin-bottom:10px;background:#262838">';
+    html += '<div style="font-weight:700;font-size:13px;margin-bottom:6px">'
+      + statusIcon + ' ' + judgeLabel + ': <span style="color:' + statusColor + '">' + statusText + '</span></div>';
+
+    // Show input
+    var judgeInput = testCaseInput(i);
+    if (judgeInput) {
+      html += '<div class="tc-section" style="margin-top:6px">'
+        + '<div class="tc-section-title">Input</div>'
+        + '<div class="tc-output">' + escHtml(judgeInput) + '</div>'
+        + '</div>';
+    }
+
+    // Show what the code actually printed for this test case, so a failing case is
+    // something the learner can act on rather than just a red cross.
+    if (result.testOutputs && typeof result.testOutputs[i] === 'string') {
+      html += '<div class="tc-section" style="margin-top:6px">'
+        + '<div class="tc-section-title">Your Output</div>'
+        + '<div class="tc-output" style="color:#fff">'
+        + (result.testOutputs[i] !== '' ? escHtml(result.testOutputs[i]) : '<span style="color:#888;font-style:italic">(no output)</span>')
+        + '</div>'
+        + '</div>';
+    }
+
+    // Show result message
+    if (!inferred) {
+      html += '<div style="font-size:12px;color:' + statusColor + ';margin-top:4px">'
+        + (t.passed ? 'Gave the correct output.' : 'Did not give the expected output.')
+        + '</div>';
+    }
+
+    html += '</div>';
+  }
+
+  contentEl.innerHTML = html;
+}
+
+// -------------------------------------------------------
+// Submit code to the API server
+// -------------------------------------------------------
+function submitCode() {
+  if (!editor) return;
+  var code = editor.getValue();
+  if (code.trim() === '') { alert('Please write some code first.'); return; }
+
+  var btnRun = document.getElementById('btn-run');
+  var contentEl = document.getElementById('result-content');
+  var tabsEl = document.getElementById('testcase-tabs');
+
+  btnRun.disabled = true;
+  btnRun.textContent = 'Running...';
+  tabsEl.style.display = 'none';
+
+  // Close completion slideup if open
+  closeSlideup();
+
+  // Make editor read-only while running
+  editor.setOption('readOnly', true);
+  contentEl.innerHTML = '<div class="loading">Running your code against test cases<span class="loading-dots"></span></div>';
+
+  // Open test cases panel
+  var panel = document.getElementById('testcase-panel');
+  panel.style.minHeight = '120px';
+  panel.style.maxHeight = '45%';
+  document.getElementById('testcase-toggle').innerHTML = '&#9650;';
+
+  var formData = new FormData();
+  formData.append('code', encodeForPost(code));
+  formData.append('problem_id', PROBLEM_ID);
+  var customInputEl = document.getElementById('custom-input');
+  if (customInputEl && customInputEl.value.trim() !== '') {
+    formData.append('custom_input', customInputEl.value);
+  }
+  if (challengeData && challengeData.compiler) {
+    formData.append('compiler_id', challengeData.compiler.id);
+    formData.append('compiler_version', challengeData.compiler.version || 0);
+  }
+
+  // Run both: Sphere Engine submission + separate test with known input
+  warmSharedApiCacheDuringSubmit();
+  var submitPromise = fetch(SUBMIT_BASE + '/submit.php', {
+    method: 'POST',
+    body: formData
+  }).then(function(r) { return r.text(); })
+  .then(function(response) {
+    var result = parseSubmitResponse(response);
+    renderTestResults(result);
+    saveSubmission(code, result);
+    btnRun.disabled = false;
+    btnRun.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Submit Answer';
+    editor.setOption('readOnly', false);
+
+    // Fire visual effects
+    if (result.score === 100) {
+      fireConfetti();
+    }
+
+    // Update sidebar checkmark if perfect score
+    if (result.score === 100 && challengeData) {
+      updateSidebarCheck(challengeData.code);
+    }
+    // Show completion modal only if perfect score
+    if (result.score === 100) {
+      scheduleCompletionSlideup(result);
+    }
+  })
+  .catch(function(err) {
+    contentEl.innerHTML = '<div class="placeholder" style="color:#e06c75">'
+      + '<div style="margin-bottom:8px">Something went wrong while submitting your code.</div>'
+      + '<div style="color:#aaa;font-size:13px">Please try again in a few seconds. If the problem persists, check your internet connection.</div>'
+      + '</div>';
+    btnRun.disabled = false;
+    btnRun.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Submit Answer';
+    editor.setOption('readOnly', false);
+  });
+}
+
+function resetCode() {
+  if (!editor) return;
+  window.w3pConfirm({
+    title: 'Start over?',
+    body: 'This will clear your current code and load the starter back in.',
+    confirmText: 'Start Over',
+    cancelText: 'Cancel',
+    onConfirm: function () {
+      editor.setValue(defaultCode);
+      var contentEl = document.getElementById('result-content');
+      var tabsEl = document.getElementById('testcase-tabs');
+      contentEl.innerHTML = '<div class="placeholder">Run your code to see test case results.</div>';
+      tabsEl.style.display = 'none';
+      testResults = [];
+      editor.eachLine(function(lineHandle) {
+        editor.removeLineClass(lineHandle, 'background', 'cm-error-line');
+      });
+      editor.focus();
+    }
+  });
+}
+
+// Listen for error messages from result iframe (legacy support)
+window.addEventListener('message', function(e) {
+  if (!editor || !e.data || e.data.hasError === undefined) return;
+  editor.eachLine(function(lineHandle) {
+    editor.removeLineClass(lineHandle, 'background', 'cm-error-line');
+  });
+  if (e.data.hasError && e.data.errorLine && e.data.errorLine.length > 0) {
+    e.data.errorLine.forEach(function(line) {
+      editor.addLineClass(line - 1, 'background', 'cm-error-line');
+    });
+  }
+});
+
+// -------------------------------------------------------
+// Confetti rain (on correct answer)
+// -------------------------------------------------------
+function fireConfetti() {
+  var canvas = document.getElementById('confetti-canvas');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'confetti-canvas';
+    document.body.appendChild(canvas);
+  }
+  var ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  canvas.style.display = 'block';
+
+  var colors = ['#04AA6D','#2374ff','#f0a030','#e06c75','#bb86fc','#fff','#ff6b6b','#54d6bb'];
+  var pieces = [];
+  for (var i = 0; i < 120; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height,
+      w: Math.random() * 8 + 4,
+      h: Math.random() * 6 + 2,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vy: Math.random() * 3 + 2,
+      vx: (Math.random() - 0.5) * 2,
+      rot: Math.random() * 360,
+      rv: (Math.random() - 0.5) * 8
+    });
+  }
+  var frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    var alive = false;
+    for (var i = 0; i < pieces.length; i++) {
+      var p = pieces[i];
+      p.y += p.vy;
+      p.x += p.vx;
+      p.rot += p.rv;
+      if (p.y < canvas.height + 20) alive = true;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    frame++;
+    if (alive && frame < 180) {
+      requestAnimationFrame(draw);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.style.display = 'none';
+    }
+  }
+  requestAnimationFrame(draw);
+}
+
+// -------------------------------------------------------
+// Negative rain (on wrong answer) — falling X marks
+// -------------------------------------------------------
+function fireNegativeRain() {
+  var canvas = document.getElementById('confetti-canvas');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'confetti-canvas';
+    document.body.appendChild(canvas);
+  }
+  var ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  canvas.style.display = 'block';
+
+  var pieces = [];
+  for (var i = 0; i < 40; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height * 0.5,
+      size: Math.random() * 10 + 8,
+      vy: Math.random() * 2 + 1.5,
+      vx: (Math.random() - 0.5) * 1,
+      opacity: Math.random() * 0.5 + 0.3,
+      rot: Math.random() * 360,
+      rv: (Math.random() - 0.5) * 4
+    });
+  }
+  var frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    var alive = false;
+    for (var i = 0; i < pieces.length; i++) {
+      var p = pieces[i];
+      p.y += p.vy;
+      p.x += p.vx;
+      p.rot += p.rv;
+      p.opacity *= 0.998;
+      if (p.y < canvas.height + 20 && p.opacity > 0.05) alive = true;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.strokeStyle = 'rgba(224,108,117,' + p.opacity + ')';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-p.size / 2, -p.size / 2);
+      ctx.lineTo(p.size / 2, p.size / 2);
+      ctx.moveTo(p.size / 2, -p.size / 2);
+      ctx.lineTo(-p.size / 2, p.size / 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+    frame++;
+    if (alive && frame < 120) {
+      requestAnimationFrame(draw);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.style.display = 'none';
+    }
+  }
+  requestAnimationFrame(draw);
+}
+</script>
+
+</body>
+</html>

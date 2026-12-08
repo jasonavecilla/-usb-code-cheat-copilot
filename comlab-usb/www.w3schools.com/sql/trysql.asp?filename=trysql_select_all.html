@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<title>SQL Tryit Editor v1.6</title>
+<meta name="viewport" content="width=device-width">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script data-cfasync=false data-no-optimize=1 data-wpmeteor-nooptimize=true nowprocket>window.FAST_CMP_OPTIONS={domainUid:"849c868d-5fd6-58f9-8963-b1468ae3b279",countryCode:"NO",jurisdiction:"tcfeuv2",customOpener: true,policyUrl:"https://www.w3schools.com/about/about_privacy.asp",displaySynchronous:!1,publisherName:"W3Schools",publisherLogo:function(r){return r.createElement("img",{src:"https://www.w3schools.com/images/w3schools_logo_500_04AA6D.webp",height:"40"})},bootstrap:{excludedIABVendors:[],excludedGoogleVendors:[]},custom:{vendors:[]},},function(){var o={484:function(r){window.FAST_CMP_T0=Date.now(),window.FAST_CMP_QUEUE={},window.FAST_CMP_QUEUE_ID=0,r.exports={name:"light",handler:function(){var r=Array.prototype.slice.call(arguments);if(!r.length)return Object.values(window.FAST_CMP_QUEUE);"ping"===r[0]?"function"==typeof r[2]&&r[2]({cmpLoaded:!1,cmpStatus:"stub",apiVersion:"2.0",cmpId:parseInt("388",10)}):window.FAST_CMP_QUEUE[window.FAST_CMP_QUEUE_ID++]=r}}}},n={};function e(r){return(e="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(r){return typeof r}:function(r){return r&&"function"==typeof Symbol&&r.constructor===Symbol&&r!==Symbol.prototype?"symbol":typeof r})(r)}var r,a=function r(e){var a=n[e];if(void 0!==a)return a.exports;var t=n[e]={exports:{}};return o[e](t,t.exports,r),t.exports}(484),i="__tcfapiLocator",c=window,t=c;for(;t;){try{if(t.frames[i]){r=t;break}}catch(o){}if(t===c.top)break;t=t.parent}if("custom"!==c.FAST_CMP_HANDLER)for(var s in r?(c.__tcfapi=a.handler,c.FAST_CMP_HANDLER=a.name):(function r(){var e=c.document,a=!!c.frames[i];if(!a)if(e.body){var t=e.createElement("iframe");t.style.cssText="display:none",t.name=i,e.body.appendChild(t)}else setTimeout(r,5);return!a}(),c.__tcfapi=a.handler,c.FAST_CMP_HANDLER=a.name,c.addEventListener("message",function(t){var o="string"==typeof t.data,r={};if(o)try{r=JSON.parse(t.data)}catch(t){}else r=t.data;var n="object"===e(r)?r.__tcfapiCall:null;n&&window.__tcfapi(n.command,n.version,function(r,e){var a={__tcfapiReturn:{returnValue:r,success:e,callId:n.callId}};t&&t.source&&t.source.postMessage&&t.source.postMessage(o?JSON.stringify(a):a,"*")},n.parameter)},!1)),window.FAST_CMP_QUEUE||{})c.__tcfapi.apply(null,window.FAST_CMP_QUEUE[s])}()</script>
+<script data-cfasync=false data-no-optimize=1 data-wpmeteor-nooptimize=true nowprocket async charset=UTF-8 src=https://static.fastcmp.com/fast-cmp-stub.js></script>
+<script src="/lib/uic.js?v=1.0.12"></script>
+
+<script data-cfasync="false" type="text/javascript">
+var subjectFolder = location.pathname;
+subjectFolder = subjectFolder.replace("/", "");
+if (subjectFolder.startsWith("python/") == true ) {
+  if (subjectFolder.includes("/numpy/") == true ) {
+    subjectFolder = "numpy/"
+  } else if (subjectFolder.includes("/pandas/") == true ) {
+      subjectFolder = "pandas/"
+  } else if (subjectFolder.includes("/scipy/") == true ) {
+      subjectFolder = "scipy/"
+  }
+}
+subjectFolder = subjectFolder.substr(0, subjectFolder.indexOf("/"));
+</script>
+<script src="/lib/uic_prov.v1.5.6.js"></script>
+<script data-cfasync="false" type="text/javascript">
+uic_prov_pre("tryitdb","",subjectFolder);
+if (_uic_u_ok()) { document.documentElement.classList.add("w3s-adfree"); }
+</script>
+<link rel="preload" href="/lib/fonts/fontawesome.woff2?14663396" as="font" type="font/woff2" crossorigin> 
+<link rel="preload" href="/lib/fonts/source-code-pro-v14-latin-regular.woff2" as="font" type="font/woff2" media="(max-device-width: 480px)" crossorigin> 
+<link rel="stylesheet" href="/lib/w3css/w3css.v6.0.5.css">
+<link rel="stylesheet" href="/lib/w3schools/main.v1.0.8.css">
+<link rel="stylesheet" href="/lib/tryit_langs.css?v=1.4.2">
+<script src="/lib/tryit_langs.js?v=1.4.3"></script>
+<link rel="stylesheet" href="/lib/codemirror.css">
+<script src="/lib/codemirror.js"></script>
+<script src="/lib/codemirror_sql.js"></script>
+<script src="/sqlite/northwind.js?v=1.0.0"></script>
+<!-- Google Tag Manager -->
+<script>
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KTCFC3S');
+</script>
+<!-- End Google Tag Manager -->
+<style>
+html {
+  overflow-y:scroll;
+}
+.w3s-adfree #tryitLeaderboard, .w3s-adfree #sqlstickyadcontainer {display:none !important;}
+#tryitLeaderboard {
+    margin-top:5px;
+    margin-bottom:5px;    
+    text-align:center;
+    height:90px;
+}
+
+#resultSQL {
+    font-size:14px;
+    font-family:Verdana, Geneva, Tahoma, Arial, Helvetica, sans-serif;
+    background-color:#E7E9EB;
+    height:auto;
+    width:auto;
+}
+#iframeResultSQL {
+    display:none;
+    background-color: #ffffff;
+    height:95%;
+    min-height:400px;
+    top:25px;
+    width:100%;
+    border:1px solid #d3d3d3;
+    border:none;
+}
+#divResultSQL {
+    background-color: #ffffff;
+    border:1px solid #d3d3d3;
+    border:none;
+    overflow:auto;
+}
+#textareaCodeSQL {
+    font-size:15px;
+    font-family:Consolas,"courier new";
+    height:140px;
+    width:100%;
+    border:1px solid #d3d3d3;
+    resize: none;
+}
+.CodeMirror.cm-s-default {
+  height:140px;
+}
+#footerSQL {
+    height:20px;
+    font-family:verdana;
+}
+#dbInfo {
+    height:auto;
+    xxcolor:#222222;
+    font-family:verdana;
+    font-size:12px;
+    text-align:center;
+    max-width:300px;
+    margin:auto;
+    position:relative;
+}
+#getwebsitebtn {
+  background-color:#04AA6D;
+  font-family: 'Source Sans Pro', sans-serif;  
+  color: white;
+  font-size: 18px;
+  padding:6px 15px;
+  margin-top:4px;
+  margin-right: 10px;
+  display: block;
+  float: right;
+  border-radius: 5px;
+  top: -15px;
+  position: relative;
+}
+#getwebsitebtn:hover {
+  background-color: #059862 !important;
+  color:white!important;
+}
+
+@media (max-width:992px){
+  #dbInfo {
+    width:auto;
+    position:static;
+  }
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KTCFC3S"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<script>
+(
+function setThemeMode() {
+  var x = localStorage.getItem("preferredmode");
+  if (x == "dark") {
+    document.body.className += " darktheme darkpagetheme";
+  }
+})();
+</script>
+
+
+<div id='tryitLeaderboard' class="w3-white">
+<!-- TryitLeaderboard -->
+</div>
+
+<div class="w3-container">
+  <div class="w3-row">
+    <div class="w3-col l10">
+      <div class="ws-grey" style="padding:15px;padding-bottom:40px;margin-bottom:40px;box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);">
+      <form method="post" target="view" id="tryitform" name="tryitform" onsubmit="validateForm();">
+        <a id="getwebsitebtn" class="w3-button w3-bar-item w3-hover-white w3-hover-text-green w3-hide-small" href="https://www.w3schools.com/spaces/" target="_blank">Get your own SQL server</a>
+        <div class="ws-langtab-row"><span id="langtabmount"></span><h3>SQL Statement:</h3></div>
+        <textarea id="textareaCodeSQL" wrap="logical">SELECT * FROM Customers;
+</textarea>
+        <p>Edit the SQL Statement, and click "Run SQL" to see the result.</p>
+        <input type="hidden" name="code" id="code" />
+        <input type="hidden" id="bt" name="bt" />
+      </form>
+      <button class="ws-btn" type="button" onclick="w3schoolsSQLSubmit();uic_prov_run();">Run SQL &raquo;</button>
+
+
+      <h3>Result:</h3>
+      <div id="resultSQL">
+        <iframe id="iframeResultSQL" frameborder="0" name="view"></iframe>
+        <div class="w3-white" id="divResultSQL">
+          <div style="margin:10px;margin-bottom:30px;">Click <b>"Run SQL"</b> to execute the SQL statement above.</div>
+          
+          <div style="margin:10px;">W3Schools has created an SQL database in your browser.</div>		
+          <div style="margin:10px;">The menu to the right displays the database, and will reflect any changes.</div>
+          <div style="margin:10px;">Feel free to experiment with any SQL statement.</div>				
+          <div style="margin:10px;">You can restore the database at any time.</div>
+        </div>
+      </div>	
+      </div>      
+        <h3 style="text-align:center;font-size:16px;">
+    The Try-SQL Editor
+    <!--
+    <span id="buttonshowdesc" class="w3-badge w3-black" style="cursor:pointer;user-select:none" onclick="document.getElementById('descriptionDIV').style.display = 'block';document.getElementById('buttonhidedesc').style.display = '';this.style.display = 'none';">?</span>
+    <span id="buttonhidedesc" class="w3-badge w3-black" style="display:none;cursor:pointer;user-select:none" onclick="document.getElementById('descriptionDIV').style.display = 'none';document.getElementById('buttonshowdesc').style.display = '';this.style.display = 'none';">&times;</span>    
+-->
+    <br>
+    at <a href="https://www.w3schools.com">w3schools.com</a>
+  </h3>
+  <div id="descriptionDIV" style="text-align:center;display:none;">
+    <div id="nostatementsupport" style="display:none;">
+      <p>This SQL statement is not supported by SQLite, so it runs on our server, with a read-only database.</p>
+    </div>
+    <div id="nobrowsersupport" style="display:none;">
+      <p>Your browser cannot run SQLite, so you are now using a light version of the Try-SQL Editor, with a read-only database.</p>
+    </div>
+  </div>
+
+    </div>
+    <div class="w3-col l2 w3-padding">
+      <div id="dbInfo">
+        <div style="font-size:16px;">Your Database:
+        </div>
+        <div>
+          <div id="yourDB" style="margin-top:10px;margin-bottom:20px;"></div>
+          <div id="yourRC" style="margin-top:10px;margin-bottom:20px;"></div>
+          <div id="yourIX" style="margin-top:10px;margin-bottom:20px;"></div>
+          <button title="Restore the database back to its original content" id="restoreDBBtn" class="w3-btn ws-black w3-round ws-hover-black" type="button" onclick="w3schoolsRestoreDB()" style="display:none;">Restore Database</button>
+        </div>
+      <div id="sqlstickyadcontainer" style="position:sticky;margin:auto;margin-top:20px;top:0">
+      </div>
+    </div>
+      
+
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+function colorcoding() {  
+  var ua = navigator.userAgent;
+  //Opera Mini refreshes the page when trying to edit the textarea.
+  if (ua && ua.toUpperCase().indexOf("OPERA MINI") > -1) { return false; }
+  window.editor = CodeMirror.fromTextArea(document.getElementById("textareaCodeSQL"), {
+    mode: "text/x-sql",
+    htmlMode: true,
+    lineWrapping: true,
+    smartIndent: false,
+    addModeClass: true
+  });
+//  window.editor.on("change", function () {window.editor.save();});
+}
+colorcoding();
+
+
+
+var w3schoolsAccessMode = false;
+var statementSupport = "";
+var w3schoolsBrowserSQLOK = statementSupport === "" && typeof Worker !== "undefined" && typeof WebAssembly === "object";
+var w3sq = {worker: null, seq: 0, pending: {}, ready: null, tables: [], views: [], key: "w3s_trysql_db", timeout: 8000, maxRows: 1000};
+
+if (w3schoolsBrowserSQLOK) {
+	w3sqStart();
+} else {
+	var ifr = document.getElementById("iframeResultSQL");
+	var idoc = (ifr.contentWindow || ifr.contentDocument);
+	if (idoc.document) idoc=idoc.document;
+	idoc.write("<div style='margin:10px;font-family:verdana;font-size:12px;'>Click <b>'Run SQL'</b> to execute the SQL statement above.</div>");
+  idoc.close();
+}
+
+function showDescription() {
+	document.getElementById("descriptionDIV").style.display = "block";
+}
+
+function hideDescription() {
+	document.getElementById("descriptionDIV").style.display = "none";
+}
+
+function w3schoolsSQLSubmit() {
+	var txt;
+  if (window.editor) {
+    window.editor.save();
+  }
+	if (w3schoolsBrowserSQLOK) {
+		w3sqRun();
+	} else {
+		var t=document.getElementById("textareaCodeSQL").value;
+		t=t.replace(/=/gi,"w3equalsign");
+		w3schoolsNoWebSQLSubmit();
+	}
+}
+
+function w3schoolsWriteDBInfo() {
+	var txt;
+	if (w3schoolsBrowserSQLOK) {
+		document.getElementById("iframeResultSQL").style.display="none";
+		document.getElementById("divResultSQL").style.display="block";
+		document.getElementById("restoreDBBtn").style.display="inline";
+	} else {
+		if (statementSupport === "-1") {
+			document.getElementById("nostatementsupport").style.display="block";
+		} else {
+			document.getElementById("nobrowsersupport").style.display="block";
+		}
+		document.getElementById("descriptionDIV").style.display = "block";
+		document.getElementById("divResultSQL").style.display="none";
+		document.getElementById("iframeResultSQL").style.display="inline";
+		txt = '';
+		txt = txt + '<table width="100%" class="notranslate">';
+		txt = txt + '<tr><th style="text-align:left;">Tablenames</th><th style="text-align:right;">Records</th></tr>';
+		txt = txt + '<tr><td style="text-align:left;cursor:pointer;text-decoration:underline;" onclick="w3schoolsNoWebSQLSelectStar(\'Customers\')">Customers</td>';
+		txt = txt + '<td style="text-align:right;">91</td>';
+		txt = txt + '</tr><tr><td style="text-align:left;cursor:pointer;text-decoration:underline;" onclick="w3schoolsNoWebSQLSelectStar(\'Categories\')">Categories</td>';
+		txt = txt + '<td style="text-align:right;">8</td>';
+		txt = txt + '</tr><tr><td style="text-align:left;cursor:pointer;text-decoration:underline;" onclick="w3schoolsNoWebSQLSelectStar(\'Employees\')">Employees</td>';
+		txt = txt + '<td style="text-align:right;">10</td></tr>';
+		txt = txt + '<tr><td style="text-align:left;cursor:pointer;text-decoration:underline;" onclick="w3schoolsNoWebSQLSelectStar(\'OrderDetails\')">OrderDetails</td>';
+		txt = txt + '<td style="text-align:right;">518</td></tr>';
+		txt = txt + '<tr><td style="text-align:left;cursor:pointer;text-decoration:underline;" onclick="w3schoolsNoWebSQLSelectStar(\'Orders\')">Orders</td>';
+		txt = txt + '<td style="text-align:right;">196</td></tr>';
+		txt = txt + '<tr><td style="text-align:left;cursor:pointer;text-decoration:underline;" onclick="w3schoolsNoWebSQLSelectStar(\'Products\')">Products</td>';
+		txt = txt + '<td style="text-align:right;">77</td></tr>';
+		txt = txt + '<tr><td style="text-align:left;cursor:pointer;text-decoration:underline;" onclick="w3schoolsNoWebSQLSelectStar(\'Shippers\')">Shippers</td>';
+		txt = txt + '<td style="text-align:right;">3</td></tr>';
+		txt = txt + '<tr><td style="text-align:left;cursor:pointer;text-decoration:underline;" onclick="w3schoolsNoWebSQLSelectStar(\'Suppliers\')">Suppliers</td>';
+		txt = txt + '<td style="text-align:right;">29</td></tr>';
+		txt = txt + '</table>';
+		document.getElementById("yourDB").innerHTML = txt;
+	}
+}
+
+function w3schoolsNoWebSQLSelectStar(x) {
+	var sql = "SELECT * FROM " + x + ";";
+	document.getElementById("textareaCodeSQL").value = sql;
+  window.editor.getDoc().setValue(sql);
+	w3schoolsNoWebSQLSubmit();
+}
+
+function w3schoolsNoWebSQLSubmit() {
+	var t = document.getElementById("textareaCodeSQL").value;
+	document.getElementById("code").value = t;
+	
+	t=escape(t);document.getElementById("bt").value="1";
+	
+	  document.getElementById("tryitform").action="https://tryit.w3schools.com/trysql_view.asp?x=" + Math.random();
+  
+	validateForm();
+	document.getElementById("tryitform").submit();
+}
+
+function validateForm() {
+	var code=document.getElementById("code").value;
+	if (code.length>5000) {
+		document.getElementById("code").value="<h1>Error</h1>";
+	}
+}
+
+function w3sqEsc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function w3sqMsg(txt) {
+  return "<div style='padding:10px;'>" + txt + "</div>";
+}
+
+function w3sqB64(bytes) {
+  var s = "", i, step = 32768;
+  for (i = 0; i < bytes.length; i += step) {
+    s += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+  }
+  return btoa(s);
+}
+
+function w3sqBytes(b64) {
+  var s = atob(b64), a = new Uint8Array(s.length), i;
+  for (i = 0; i < s.length; i++) {
+    a[i] = s.charCodeAt(i);
+  }
+  return a;
+}
+
+function w3sqIdent(name) {
+  return '"' + String(name).split('"').join('""') + '"';
+}
+
+function w3sqLiteral(txt) {
+  return "'" + String(txt).split("'").join("''") + "'";
+}
+
+function w3sqPost(msg, ms) {
+  return new Promise(function (resolve, reject) {
+    var id = ++w3sq.seq, timer = null;
+    msg.id = id;
+    if (ms) {
+      timer = setTimeout(function () {
+        delete w3sq.pending[id];
+        reject(new Error("w3sq_timeout"));
+      }, ms);
+    }
+    w3sq.pending[id] = {
+      resolve: function (d) { if (timer) { clearTimeout(timer); } resolve(d); },
+      reject: function (e) { if (timer) { clearTimeout(timer); } reject(e); }
+    };
+    w3sq.worker.postMessage(msg);
+  });
+}
+
+function w3sqForget() {
+  try { localStorage.removeItem(w3sq.key); } catch (err) {}
+}
+
+function w3sqSave() {
+  return w3sqPost({action: "export"}).then(function (d) {
+    try { localStorage.setItem(w3sq.key, w3sqB64(new Uint8Array(d.buffer))); } catch (err) {}
+  });
+}
+
+function w3sqFresh() {
+  return w3sqPost({action: "open"}).then(function () {
+    return w3sqPost({action: "exec", sql: w3NorthwindSQL});
+  });
+}
+
+function w3sqStart() {
+  var saved = null, opening;
+  w3sq.pending = {};
+  w3sq.worker = new Worker("/lib/sqljs/1.15.2/w3sqlite_worker.js?v=1.1");
+  w3sq.worker.onmessage = function (e) {
+    var d = e.data, p = w3sq.pending[d.id];
+    if (!p) { return; }
+    delete w3sq.pending[d.id];
+    if (d.error) { p.reject(new Error(d.error)); } else { p.resolve(d); }
+  };
+  if (w3schoolsAccessMode) { w3sqPost({action: "access"}); }
+  try { saved = localStorage.getItem(w3sq.key); } catch (err) { saved = null; }
+  if (saved) {
+    opening = w3sqPost({action: "open", buffer: w3sqBytes(saved)}).then(function () {
+      return w3sqPost({action: "exec", sql: "SELECT COUNT(*) FROM sqlite_master"});
+    });
+  } else {
+    opening = w3sqFresh();
+  }
+  w3sq.ready = opening.catch(function () {
+    w3sqForget();
+    return w3sqFresh();
+  }).then(w3sqInfo);
+  return w3sq.ready;
+}
+
+function w3sqCount(name) {
+  return w3sqPost({action: "exec", sql: "SELECT COUNT(*) FROM " + w3sqIdent(name)}).then(function (d) {
+    return d.results[0].values[0][0];
+  }, function () {
+    return "";
+  });
+}
+
+function w3sqInfo() {
+  var sql = "SELECT name, type FROM sqlite_master WHERE type IN ('table', 'view', 'index') AND name NOT LIKE 'sqlite_%' ORDER BY name";
+  return w3sqPost({action: "exec", sql: sql}).then(function (d) {
+    var rows = d.results.length ? d.results[0].values : [], indexes = [];
+    w3sq.tables = [];
+    w3sq.views = [];
+    rows.forEach(function (r) {
+      if (r[1] == "table") { w3sq.tables.push(r[0]); }
+      if (r[1] == "view") { w3sq.views.push(r[0]); }
+      if (r[1] == "index") { indexes.push(r[0]); }
+    });
+    return Promise.all(w3sq.tables.map(w3sqCount)).then(function (tableCounts) {
+      return Promise.all(w3sq.views.map(w3sqCount)).then(function (viewCounts) {
+        w3sqShowInfo(tableCounts, viewCounts, indexes);
+      });
+    });
+  });
+}
+
+function w3sqInfoRows(kind, names, counts) {
+  var h = "", i, what = kind == "t" ? "table" : "view";
+  for (i = 0; i < names.length; i++) {
+    h += "<tr><td title='Click to see the content of the " + w3sqEsc(names[i]) + " " + what + "' style='text-align:left;cursor:pointer;text-decoration:underline;' onclick='w3sqSelectStar(\"" + kind + "\", " + i + ")'>" + w3sqEsc(names[i]) + "</td>";
+    h += "<td style='text-align:right;'>" + counts[i] + "</td></tr>";
+  }
+  return h;
+}
+
+function w3sqShowInfo(tableCounts, viewCounts, indexes) {
+  var h = "", i;
+  if (w3sq.tables.length) {
+    h = "<table width='100%' class='notranslate'><tr><th style='text-align:left;'>Tablenames</th><th style='text-align:right;'>Records</th></tr>";
+    h += w3sqInfoRows("t", w3sq.tables, tableCounts) + "</table>";
+  } else {
+    h = "<p>There are no tables in the database.</p>";
+  }
+  document.getElementById("yourDB").innerHTML = h;
+  h = "";
+  if (w3sq.views.length) {
+    h = "<h4>Views:</h4><table width='100%' class='notranslate'><tr><th style='text-align:left;'>Name of View</th><th style='text-align:right;'>Records</th></tr>";
+    h += w3sqInfoRows("v", w3sq.views, viewCounts) + "</table>";
+  }
+  document.getElementById("yourRC").innerHTML = h;
+  h = "";
+  if (indexes.length) {
+    h = "<h4>Indexes:</h4><table width='100%' class='notranslate'><tr><th style='text-align:left;'>Name of Index</th></tr>";
+    for (i = 0; i < indexes.length; i++) {
+      h += "<tr><td style='text-align:left;'>" + w3sqEsc(indexes[i]) + "</td></tr>";
+    }
+    h += "</table>";
+  }
+  document.getElementById("yourIX").innerHTML = h;
+}
+
+function w3sqSelectStar(kind, i) {
+  var name = kind == "t" ? w3sq.tables[i] : w3sq.views[i], sql;
+  sql = "SELECT * FROM " + (/^[A-Za-z_][A-Za-z0-9_]*$/.test(name) ? name : "[" + name + "]") + ";";
+  document.getElementById("textareaCodeSQL").value = sql;
+  if (window.editor) { window.editor.getDoc().setValue(sql); }
+  w3sqRun();
+}
+
+function w3sqValue(v) {
+  var hex = "", i;
+  if (v === null) { return "<i>null</i>"; }
+  if (typeof v === "number") {
+    if (Number.isInteger(v)) { return String(v); }
+    return String(parseFloat(v.toPrecision(15)));
+  }
+  if (v instanceof Uint8Array) {
+    for (i = 0; i < v.length; i++) { hex += ("0" + v[i].toString(16).toUpperCase()).slice(-2); }
+    return "X'" + hex + "'";
+  }
+  return w3sqEsc(v);
+}
+
+function w3sqTable(r) {
+  var n = r.values.length, max = Math.min(n, w3sq.maxRows), h, i, j;
+  h = "<div style='margin-bottom:10px;'>Number of Records: " + n + "</div>";
+  h += "<table class='ws-table-all notranslate'><tr>";
+  for (j = 0; j < r.columns.length; j++) { h += "<th>" + w3sqEsc(r.columns[j]) + "</th>"; }
+  h += "</tr>";
+  for (i = 0; i < max; i++) {
+    h += "<tr>";
+    for (j = 0; j < r.values[i].length; j++) { h += "<td>" + w3sqValue(r.values[i][j]) + "</td>"; }
+    h += "</tr>";
+  }
+  h += "</table>";
+  if (n > max) { h += "<p>Only the first " + max + " records are shown.</p>"; }
+  return w3sqMsg(h);
+}
+
+function w3sqState() {
+  return w3sqPost({action: "exec", sql: "PRAGMA schema_version; SELECT total_changes();"}).then(function (d) {
+    return {schema: d.results[0].values[0][0], changes: d.results[1].values[0][0]};
+  });
+}
+
+function w3sqChangeMsg(before, after) {
+  if (after.changes != before.changes) {
+    return "You have made changes to the database. Rows affected: " + (after.changes - before.changes);
+  }
+  if (after.schema != before.schema) {
+    return "You have made changes to the database.";
+  }
+  return "";
+}
+
+function w3sqAfterChange(before, after) {
+  if (after.changes == before.changes && after.schema == before.schema) { return Promise.resolve(); }
+  return w3sqSave().then(w3sqInfo);
+}
+
+function w3sqRun() {
+  var sql, out = document.getElementById("divResultSQL"), before;
+  if (window.editor) { window.editor.save(); }
+  sql = document.getElementById("textareaCodeSQL").value;
+  if (!sql.trim()) {
+    out.innerHTML = w3sqMsg("Write an SQL statement, and click \"Run SQL\".");
+    return;
+  }
+  out.innerHTML = w3sqMsg("Running...");
+  w3sq.ready.then(w3sqState).then(function (b) {
+    before = b;
+    return w3sqPost({action: "exec", sql: sql, access: w3schoolsAccessMode}, w3sq.timeout);
+  }).then(function (d) {
+    return w3sqState().then(function (after) {
+      var change = w3sqChangeMsg(before, after), h = "";
+      if (change) { h += w3sqMsg(change); }
+      if (d.results.length) {
+        h += w3sqTable(d.results[d.results.length - 1]);
+      } else if (!change) {
+        h += w3sqMsg("No result.");
+      }
+      out.innerHTML = h;
+      return w3sqAfterChange(before, after);
+    });
+  }).catch(function (err) {
+    if (err.message == "w3sq_timeout") {
+      w3sq.worker.terminate();
+      out.innerHTML = w3sqMsg("The SQL statement took too long, and was stopped.");
+      w3sqStart();
+      return;
+    }
+    out.innerHTML = w3sqMsg("Error: " + w3sqEsc(err.message));
+    if (before) {
+      w3sqState().then(function (after) {
+        return w3sqAfterChange(before, after);
+      });
+    }
+  });
+}
+
+function w3schoolsRestoreDB() {
+  var out = document.getElementById("divResultSQL");
+  if (!window.confirm("This action will restore the database back to its original content.\n\nAre you sure you want to continue?")) { return; }
+  w3sqForget();
+  w3sq.ready = w3sq.ready.catch(function () {}).then(w3sqFresh).then(w3sqInfo);
+  w3sq.ready.then(function () {
+    out.innerHTML = w3sqMsg("The database is restored to its original content.");
+  });
+}
+w3schoolsWriteDBInfo();
+function docReady(fn) {
+  document.addEventListener("DOMContentLoaded", fn);
+  if (document.readyState === "interactive" || document.readyState === "complete" ) {
+    fn();
+  }
+}
+function docReady(fn) {
+  document.addEventListener("DOMContentLoaded", fn);
+  if (document.readyState === "interactive" || document.readyState === "complete" ) {
+    fn();
+  }
+}
+w3TryitLangs.build({
+  mount: document.getElementById("langtabmount"),
+  inline: true,
+  current: "sql"
+});
+uic_prov_al();
+</script>
+</body>
+</html>

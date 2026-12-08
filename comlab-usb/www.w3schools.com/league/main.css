@@ -1,0 +1,800 @@
+#main {
+  width: 100%;
+  padding: 0;
+  border: none;
+  margin-top: 87px;
+}
+.belowtopnavcontainer {
+  max-width: 100% !important;
+}
+
+#main a {
+  text-decoration: none;
+}
+#mypagediv2,
+#user-profile-bottom-wrapper {
+  height: 0px;
+  overflow: hidden;
+  display: block;
+}
+
+#footer {
+  padding: 0;
+}
+
+/* Base styles */
+.league-container {
+  font-family: "Source Sans Pro", sans-serif;
+  line-height: 1.5;
+  color: #333;
+}
+
+.league-container h1,
+.league-container h2,
+.league-container h3,
+.league-container h4,
+.league-container h5,
+.league-container h6 {
+  font-family: "Source Sans Pro", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.league-container p {
+  font-family: "Source Sans Pro Topnav", sans-serif;
+}
+
+/* Header Section */
+.league-header {
+  background: white;
+  color: #333;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.league-header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.league-subtitle {
+  font-family: "Source Sans Pro Topnav", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.league-header-content h2 {
+  margin-bottom: 8px;
+}
+
+.league-header-content h1 {
+  margin-bottom: 16px;
+}
+
+.league-title {
+  font-size: 56px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  line-height: 1;
+  color: #333;
+}
+
+.league-description {
+  font-family: "Source Sans Pro Topnav", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  max-width: 600px;
+  margin: 0 auto 32px;
+  padding: 0;
+  color: #6a6a6a;
+  text-align: center;
+}
+
+.league-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-join-plus {
+  background-color: rgba(139, 89, 234, 1);
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-join-plus:hover {
+  background-color: rgba(139, 89, 234, 0.9);
+  color: white;
+}
+
+.btn-join-trial {
+  background-color: rgba(4, 170, 109, 1);
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-join-trial:hover {
+  background-color: rgba(4, 170, 109, 0.9);
+  color: white;
+}
+
+/* Separator */
+.league-separator {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #e0e0e0, transparent);
+  margin: 0 auto;
+  max-width: 800px;
+  opacity: 0.6;
+}
+
+/* How It Works Section */
+.how-it-works {
+  padding: 48px 24px;
+  background-color: #fafafa;
+}
+
+.how-it-works-container {
+  max-width: 955px;
+  margin: 0 auto;
+}
+
+.how-it-works-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 64px;
+  color: #000;
+  position: relative;
+}
+
+/* .how-it-works-title::before {
+  content: "🚀";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -40px;
+  font-size: 24px;
+} */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  /* gap: 48px; */
+}
+
+.how-it-works-feature-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 4px;
+  border-radius: 16px;
+  padding-bottom: 25px;
+}
+
+.how-it-works-feature-item:nth-child(even) {
+  grid-template-columns: 1fr 1fr;
+}
+
+.how-it-works-feature-item:nth-child(even) .feature-content {
+  order: 2;
+}
+
+.how-it-works-feature-item:nth-child(even) .feature-image {
+  order: 1;
+}
+
+.feature-content {
+  padding: 16px;
+}
+
+.feature-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #000;
+}
+
+.feature-description {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.feature-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.feature-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* XP Display - Placeholder for image */
+.xp-display {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); */
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.xp-display img {
+  max-width: 100%;
+  height: auto;
+  position: relative;
+  top: 25px;
+}
+
+/* Leaderboard Display - Placeholder for image */
+.league-display {
+  /* background: white; */
+  border-radius: 12px;
+  padding: 24px;
+  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); */
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.league-display img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Rewards Display - Placeholder for image */
+.rewards-display {
+  border-radius: 12px;
+  padding: 24px;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rewards-display img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Top 500 Section */
+.hall-of-fame-section {
+  padding: 48px 24px;
+  background: white;
+}
+
+.hall-of-fame-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hall-of-fame-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #333;
+}
+
+.hall-of-fame-description {
+  text-align: center;
+  font-size: 16px;
+  color: #333;
+  margin: 0 auto 24px;
+  line-height: 1.5;
+  max-width: 500px;
+  margin-top: 16px;
+}
+
+.hall-of-fame-card {
+  background: #fafafa;
+  border-radius: 16px;
+  padding: 48px;
+  padding-bottom: 0px;
+  /* box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); */
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hall-of-fame-badge {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hall-of-fame-badge img {
+  max-width: 100%;
+  height: auto;
+}
+
+.hall-of-fame-card-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.hall-of-fame-card-subtitle {
+  font-size: 16px;
+  color: #222;
+  line-height: 23px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-top: 14px;
+}
+
+/* Hall of Fame Image */
+.hall-of-fame-image {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.hall-of-fame-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Benefits Section */
+.benefits-section {
+  padding: 48px 24px;
+  background: #fff;
+}
+
+.benefits-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.benefits-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 64px;
+  color: #333;
+  position: relative;
+}
+
+/* .benefits-title::before {
+  content: "💡";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -40px;
+  font-size: 24px;
+} */
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  margin-top: 16px;
+}
+
+.benefit-card {
+  background: #fafafa;
+  padding: 32px;
+  border-radius: 16px;
+  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); */
+}
+
+.benefit-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #000;
+}
+
+.benefit-description {
+  font-size: 16px;
+  color: #333;
+  line-height: 1.5;
+}
+
+/* Subscription Section */
+.subscription-section {
+  padding: 48px 24px;
+  background: #fafafa;
+}
+
+.subscription-container {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.subscription-card {
+  background: white;
+  border-radius: 16px;
+  padding: 0;
+  /* box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); */
+  padding-bottom: 16px;
+}
+
+.subscription-badge {
+  background: #ece0fd;
+  color: #4e1bb0;
+  padding: 12px 0;
+  border-radius: 16px 16px 0 0;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.lightning-left,
+.lightning-right {
+  width: 24px;
+  height: 24px;
+}
+
+.subscription-speeding-lynx {
+  text-align: center;
+  position: relative;
+  padding-top: 20px;
+}
+
+.subscription-speeding-lynx img {
+  width: 130px;
+  height: auto;
+  position: relative;
+  left: -15px;
+}
+
+.subscription-divider {
+  height: 1px;
+  background: #e0e0e0;
+  margin: 0 24px;
+}
+
+.subscription-features {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px 24px;
+  max-width: fit-content;
+  margin: 0 auto;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Source Sans Pro Topnav", sans-serif;
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 600;
+  color: #341867;
+  padding-bottom: 10px;
+}
+
+.feature-item.center {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.feature-dot {
+  display: inline-block;
+  width: 12px;
+  text-align: left;
+  flex-shrink: 0;
+  color: #341867;
+  font-family: "Source Sans Pro Topnav", sans-serif;
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 600;
+}
+
+.subscription-button {
+  background: #8b59ea;
+  color: white;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: max-content;
+  margin: 24px auto 24px;
+  display: block;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.subscription-button:hover {
+  background: #7a4dd3;
+  transform: translateY(-2px);
+  color: white;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .league-title {
+    font-size: 40px;
+  }
+
+  .league-subtitle {
+    font-size: 20px;
+  }
+
+  .league-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn-join-plus,
+  .btn-join-trial {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .how-it-works-feature-item {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .how-it-works-feature-item:nth-child(even) {
+    grid-template-columns: 1fr;
+  }
+
+  .how-it-works-feature-item:nth-child(even) .feature-content {
+    order: 1;
+  }
+
+  .how-it-works-feature-item:nth-child(even) .feature-image {
+    order: 2;
+  }
+
+  .hall-of-fame-title {
+    font-size: 36px;
+  }
+
+  .hall-of-fame-card {
+    padding: 32px 24px;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .subscription-container {
+    max-width: 100%;
+    margin: 0 16px;
+  }
+
+  .subscription-features {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 24px 24px;
+  }
+
+  .price-toggle-section {
+    flex-direction: column-reverse;
+    gap: 16px;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .league-header {
+    padding: 60px 16px;
+  }
+
+  .league-title {
+    font-size: 32px;
+  }
+
+  .league-subtitle {
+    font-size: 16px;
+  }
+
+  .how-it-works {
+    padding: 60px 16px;
+  }
+
+  .how-it-works-title {
+    font-size: 28px;
+  }
+
+  .feature-item {
+    padding: 8px;
+  }
+
+  .feature-title {
+    font-size: 20px;
+  }
+
+  .hall-of-fame-section {
+    padding: 60px 16px;
+  }
+
+  .hall-of-fame-title {
+    font-size: 28px;
+  }
+
+  .hall-of-fame-card {
+    padding: 24px 16px;
+  }
+
+  .benefits-section {
+    padding: 60px 16px;
+  }
+
+  .benefits-title {
+    font-size: 28px;
+  }
+
+  .benefit-card {
+    padding: 24px 16px;
+  }
+
+  .subscription-section {
+    padding: 48px 16px;
+  }
+
+  .subscription-container {
+    margin: 0 8px;
+  }
+
+  .price-toggle-section {
+    padding: 32px 24px 12px 24px;
+  }
+
+  .billing-toggle {
+    gap: 12px;
+  }
+
+  .subscription-features {
+    grid-template-columns: 1fr;
+    gap: 0px;
+    padding: 8px 16px;
+  }
+
+  .feature-item {
+    font-size: 14px;
+  }
+}
+
+/* Contact Us Section */
+.contact-us-section {
+  padding: 48px 24px;
+  background: white;
+}
+
+.contact-us-container {
+  max-width: 1040px;
+  margin: 0 auto;
+  background: #FAFAFA;
+  border-radius: 16px;
+  padding: 56px 52px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.contact-us-envelope-open {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px;
+}
+
+.contact-us-envelope-open img {
+  width: 40px;
+  height: 40px;
+}
+
+.contact-us-text {
+  font-family: "Source Sans Pro", sans-serif;
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 700;
+  color: #333333;
+  flex-shrink: 0;
+  /* white-space: pre-wrap; */
+  max-width: 180px;
+}
+
+.contact-us-arrow {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 26px;
+}
+
+.contact-us-arrow img {
+  width: 100%;
+  height: auto;
+  max-width: 438px;
+}
+
+.contact-us-button {
+  flex-shrink: 0;
+}
+
+.contact-us-button a {
+  background-color: #04AA6D;
+  color: white;
+  border: 1px solid #04AA6D;
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.contact-us-button a:hover {
+  background-color: rgba(4, 170, 109, 0.9);
+  color: white;
+}
+
+/* Responsive Design for Contact Us Section */
+@media screen and (max-width: 768px) {
+  .contact-us-container {
+    flex-direction: column;
+    padding: 32px 24px;
+    gap: 26px;
+  }
+
+  .contact-us-envelope-open {
+    padding: 0;
+  }
+
+  .contact-us-text {
+    font-size: 28px;
+    line-height: 34px;
+    text-align: center;
+  }
+
+  .contact-us-arrow {
+    display: none;
+  }
+}

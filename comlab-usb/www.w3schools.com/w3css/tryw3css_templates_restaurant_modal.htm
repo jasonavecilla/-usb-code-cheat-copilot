@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<title>W3.CSS Restaurant Template</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/6/w3.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+
+<style>
+body,h1,h5 {font-family:"Raleway",sans-serif}
+body,html {height:100%}
+
+.bgimg {
+  background-image:url('/w3images/onepage_restaurant.jpg');
+  min-height:100%;
+  background-position:center;
+  background-size:cover;
+}
+
+dialog {
+  border:0;
+  padding:0;
+  width:min(900px,90%);
+}
+
+dialog::backdrop {
+  background:rgba(0,0,0,0.7);
+}
+</style>
+
+<body>
+
+<div class="bgimg w3-display-container w3-text-white">
+
+  <div class="w3-display-middle w3-jumbo">
+    <p>logo</p>
+  </div>
+
+  <div class="w3-display-topleft w3-container w3-xlarge">
+
+    <p>
+      <button
+      class="w3-button w3-black"
+      commandfor="menu"
+      command="show-modal">
+      menu
+      </button>
+    </p>
+
+    <p>
+      <button
+      class="w3-button w3-black"
+      commandfor="contact"
+      command="show-modal">
+      contact
+      </button>
+    </p>
+
+  </div>
+
+  <div class="w3-display-bottomleft w3-container">
+    <p class="w3-xlarge">monday - friday 10-23 | saturday 14-02</p>
+    <p class="w3-large">42 Village St, New York</p>
+    <p>powered by
+      <a href="https://www.w3schools.com/w3css/default.asp"
+      target="_blank">w3.css</a>
+    </p>
+  </div>
+
+</div>
+
+<!-- Menu Dialog -->
+<dialog id="menu" class="w3-animate-zoom">
+
+  <div class="w3-container w3-black w3-display-container">
+
+    <button
+    class="w3-button w3-display-topright w3-large"
+    commandfor="menu"
+    command="close">
+    &times;
+    </button>
+
+    <h1>Starters</h1>
+
+  </div>
+
+  <div class="w3-container">
+    <h5>Tomato Soup <b>$2.50</b></h5>
+    <h5>Chicken Salad <b>$3.50</b></h5>
+    <h5>Bread and Butter <b>$1.00</b></h5>
+  </div>
+
+  <div class="w3-container w3-black">
+    <h1>Main Courses</h1>
+  </div>
+
+  <div class="w3-container">
+    <h5>Grilled Fish and Potatoes <b>$8.50</b></h5>
+    <h5>Italian Pizza <b>$5.50</b></h5>
+    <h5>Veggie Pasta <b>$4.00</b></h5>
+    <h5>Chicken and Potatoes <b>$6.50</b></h5>
+    <h5>Deluxe Burger <b>$5.00</b></h5>
+  </div>
+
+  <div class="w3-container w3-black">
+    <h1>Desserts</h1>
+  </div>
+
+  <div class="w3-container">
+    <h5>Fruit Salad <b>$2.50</b></h5>
+    <h5>Ice Cream <b>$2.00</b></h5>
+    <h5>Chocolate Cake <b>$4.00</b></h5>
+    <h5>Cheese <b>$5.50</b></h5>
+  </div>
+
+</dialog>
+
+<!-- Contact Dialog -->
+<dialog id="contact" class="w3-animate-zoom">
+
+  <div class="w3-container w3-black w3-display-container">
+
+    <button
+    class="w3-button w3-display-topright w3-large"
+    commandfor="contact"
+    command="close">
+    &times;
+    </button>
+
+    <h1>Contact</h1>
+
+  </div>
+
+  <div class="w3-container">
+
+    <p>Reserve a table, ask for today's special or just send us a message:</p>
+
+    <form action="/action_page.php" target="_blank">
+
+      <p>
+        <input class="w3-input w3-padding-16 w3-border"
+        type="text"
+        placeholder="Name"
+        required
+        name="Name">
+      </p>
+
+      <p>
+        <input class="w3-input w3-padding-16 w3-border"
+        type="number"
+        placeholder="How many people"
+        min="1"
+        required
+        name="People">
+      </p>
+
+      <p>
+        <input class="w3-input w3-padding-16 w3-border"
+        type="datetime-local"
+        required
+        name="Date">
+      </p>
+
+      <p>
+        <input class="w3-input w3-padding-16 w3-border"
+        type="text"
+        placeholder="Message / Special requirements"
+        required
+        name="Message">
+      </p>
+
+      <p>
+        <button class="w3-button w3-black" type="submit">
+        SEND MESSAGE
+        </button>
+      </p>
+
+    </form>
+
+  </div>
+
+</dialog>
+
+</body>
+</html>
